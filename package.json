@@ -27,17 +27,18 @@
     "supabase": "node scripts/supabase.mjs",
     "vercel-build": "cross-env NODE_OPTIONS=--no-deprecation payload migrate && npm run build",
     "content:hero": "cross-env NODE_OPTIONS=--no-deprecation tsx seed/updates/2026-10-hero-deities.ts",
-    "content:layout": "cross-env NODE_OPTIONS=--no-deprecation tsx seed/updates/2026-10-home-layout.ts"
+    "content:layout": "cross-env NODE_OPTIONS=--no-deprecation tsx seed/updates/2026-10-home-layout.ts",
+    "content:community": "cross-env NODE_OPTIONS=--no-deprecation tsx seed/updates/2026-11-community.ts"
   },
   "dependencies": {
     "@googleapis/calendar": "^20.1.0",
-    "@payloadcms/db-postgres": "^3.90.2",
-    "@payloadcms/db-sqlite": "3.90.2",
-    "@payloadcms/email-nodemailer": "^3.90.2",
-    "@payloadcms/next": "3.90.2",
-    "@payloadcms/richtext-lexical": "3.90.2",
-    "@payloadcms/storage-s3": "^3.90.2",
-    "@payloadcms/ui": "3.90.2",
+    "@payloadcms/db-postgres": "^3.94.2",
+    "@payloadcms/db-sqlite": "3.94.2",
+    "@payloadcms/email-nodemailer": "^3.94.2",
+    "@payloadcms/next": "3.94.2",
+    "@payloadcms/richtext-lexical": "3.94.2",
+    "@payloadcms/storage-s3": "^3.94.2",
+    "@payloadcms/ui": "3.94.2",
     "@tailwindcss/postcss": "^4.3.3",
     "cross-env": "^7.0.3",
     "dotenv": "16.4.7",
@@ -45,19 +46,19 @@
     "gocardless-nodejs": "^10.12.2",
     "graphql": "^16.8.1",
     "lucide-react": "^1.54.0",
-    "next": "16.3.3",
+    "next": "16.4.6",
     "otplib": "^13.5.0",
-    "payload": "3.90.2",
+    "payload": "3.94.2",
     "pg": "^8.23.1",
     "postcss": "^8.5.29",
     "qrcode": "^1.5.4",
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "server-only": "^0.0.1",
-    "sharp": "0.35.4",
+    "sharp": "0.35.5",
     "stripe": "^23.0.0",
     "tailwindcss": "^4.3.3",
-    "zod": "^4.6.5"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
@@ -69,7 +70,7 @@
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "4.5.2",
     "eslint": "^9.16.0",
-    "eslint-config-next": "16.3.3",
+    "eslint-config-next": "16.4.6",
     "jsdom": "28.0.0",
     "prettier": "^3.4.2",
     "tsx": "4.23.15",
@@ -79,5 +80,11 @@
   },
   "engines": {
     "node": ">=20.18.1"
+  },
+  "overrides": {
+    "happy-dom": "^21.0.4",
+    "exceljs": {
+      "uuid": "^11.1.1\n11.1.1"
+    }
   }
 }

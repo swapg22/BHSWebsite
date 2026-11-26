@@ -338,11 +338,15 @@ async function main() {
 
   payload.logger.info('Events from the 2026 festival calendar…')
   const now = Date.now()
+  // Diwali takes free reservations; once it has passed, the next festival does instead (for testing)
+  const diwaliPassed = FESTIVALS_2026.some((f) => f.title.startsWith('Diwali') && ukDateTime(f.date, f.end ?? '12:00').getTime() < now)
+  let reservable = !diwaliPassed
   for (const f of FESTIVALS_2026) {
     const startsAt = ukDateTime(f.date, f.start ?? '10:00')
     const endsAt = ukDateTime(f.date, f.end ?? '12:00')
     if (endsAt.getTime() < now) continue
-    const isDiwali = f.title.startsWith('Diwali')
+    const isDiwali = f.title.startsWith('Diwali') || (!reservable && (f.category ?? 'festival') === 'festival')
+    if (isDiwali) reservable = true
     await payload.create({
       collection: 'events',
       data: {
@@ -351,7 +355,7 @@ async function main() {
         startsAt: startsAt.toISOString(),
         endsAt: endsAt.toISOString(),
         category: f.category ?? 'festival',
-        summary: isDiwali
+        summary: f.title.startsWith('Diwali')
           ? 'The festival of lights at the Mandir: Lakshmi Pooja, aarti, bhajans and prasad for all the family. Reserve free places so we can plan seating and prasad.'
           : f.title.startsWith('Navratri')
             ? 'Nine nights of garba and dandiya raas in honour of the Divine Mother. Everyone welcome.'

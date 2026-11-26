@@ -21,7 +21,9 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { ApproverPublishButton as ApproverPublishButton_0c19e471931438ebbd505ac9cb7cc1c8 } from '@/components/admin/ApproverPublishButton'
 import { ChangeRequestLink as ChangeRequestLink_0e66ad7334dfb0cf3a90d78634619ad2 } from '@/components/admin/ChangeRequestLink'
+import { CardRowLabel as CardRowLabel_e00174c7c77a8bc696431538e013d4c2 } from '@/components/admin/CardRowLabel'
 import { Icon as Icon_066c562e10ad4e70ff0de1a39f9b91f6 } from '@/components/admin/Brand'
 import { Logo as Logo_066c562e10ad4e70ff0de1a39f9b91f6 } from '@/components/admin/Brand'
 import { StaffDashboard as StaffDashboard_cb9475bf7baae3741e3cda2b9fa888e2 } from '@/components/admin/StaffDashboard'
@@ -53,7 +55,9 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "@/components/admin/ApproverPublishButton#ApproverPublishButton": ApproverPublishButton_0c19e471931438ebbd505ac9cb7cc1c8,
   "@/components/admin/ChangeRequestLink#ChangeRequestLink": ChangeRequestLink_0e66ad7334dfb0cf3a90d78634619ad2,
+  "@/components/admin/CardRowLabel#CardRowLabel": CardRowLabel_e00174c7c77a8bc696431538e013d4c2,
   "@/components/admin/Brand#Icon": Icon_066c562e10ad4e70ff0de1a39f9b91f6,
   "@/components/admin/Brand#Logo": Logo_066c562e10ad4e70ff0de1a39f9b91f6,
   "@/components/admin/StaffDashboard#StaffDashboard": StaffDashboard_cb9475bf7baae3741e3cda2b9fa888e2,

@@ -5,7 +5,7 @@
  * committee before launch.
  */
 
-import { SEVA_CARDS } from './homeCards'
+import { COMMUNITY_SERVICE_CARDS, SEVA_CARDS } from './homeCards'
 
 export interface SeedPage {
   slug: string
@@ -168,7 +168,7 @@ The deities' clothes are changed regularly. Volunteers wash and iron the clothes
     slug: 'charity',
     title: 'Our charity work',
     eyebrow: 'Seva in Peterborough',
-    intro: 'Seva — selfless service — is at the heart of our faith. Our volunteers support people in need across Peterborough.',
+    intro: 'Seva, selfless service, is at the heart of our faith. Our charity work reaches people in need beyond our own members: the hungry, the unwell and those hit by disaster.',
     hero: 'food-bank.jpg',
     sections: [
       { blockType: 'cards', ...SEVA_CARDS },
@@ -178,23 +178,30 @@ The deities' clothes are changed regularly. Volunteers wash and iron the clothes
         image: 'soup-kitchen.jpg',
         body: `We work with Peterborough City Council and local partners to fill gaps where help is needed. Our volunteers have sourced and delivered food to **Soup Kitchen Peterborough** for food bags for homeless and vulnerable people, and donated tinned food, juices and essentials to **Peterborough Foodbank**.
 
-Our weekly **lunch club** brings older members together for a hot vegetarian meal and company every Monday and Tuesday.`,
+You can help by bringing tins and dry food to the Mandir: look for the collection boxes at festivals.`,
       },
       {
         blockType: 'imageText',
         heading: 'Supporting the NHS and our neighbours',
         image: 'nhs-meals.jpg',
         imageSide: 'left',
-        body: `During the pandemic, BHS volunteers cooked fresh hot vegetarian meals in a clean, safe kitchen and delivered them to staff at Peterborough hospitals, along with dry food and drinks for NHS teams. Groceries, gloves and masks were delivered regularly to members of the community who were shielding.
+        body: `During the pandemic, BHS volunteers cooked fresh hot vegetarian meals in a clean, safe kitchen and delivered them to staff at Peterborough hospitals, along with dry food and drinks for NHS teams.
 
-Today we also run dementia awareness and support sessions, an Alzheimer’s support group and first-aider training.`,
+Groceries, gloves and masks were delivered to members of the community who were shielding, and we continue to help neighbours going through a hard time.`,
+      },
+      {
+        blockType: 'text',
+        heading: 'Emergency and seasonal appeals',
+        body: `When floods, earthquakes or other disasters strike, in the UK or overseas, the Samaj holds collections and passes the money on to registered relief charities, with Gift Aid where it applies.
+
+In winter we gather warm clothing and blankets, and at Diwali and Christmas we collect food and gifts for local charities. Appeals are announced in our news and on the home page.`,
       },
       {
         blockType: 'text',
         heading: 'Our impact today',
         body: 'The committee is gathering up-to-date figures for our current charitable work, which will be published here. You can support this work by giving to our **Food service** fund.',
       },
-      { blockType: 'callToAction', heading: 'Support our seva', text: 'Give to the Food service fund or volunteer in the kitchen.', label: 'Give to the Food service fund', href: '/donate?fund=food-service' },
+      { blockType: 'callToAction', heading: 'Support our seva', text: 'Give to the Food service fund or register as a volunteer.', label: 'Give to the Food service fund', href: '/donate?fund=food-service' },
     ],
   },
   {
@@ -237,20 +244,99 @@ The Mandir is a short drive from Peterborough city centre, off Lincoln Road. Fre
   },
   {
     slug: 'community',
-    title: 'Community life',
+    title: 'Community services',
     eyebrow: 'Community',
-    intro: 'Classes, clubs, seva and celebrations for every generation.',
+    intro: 'Lunch club, support for young and old, health and wellbeing, and classes for every generation, almost all run by volunteers and free for members.',
+    hero: 'lunch-club.jpg',
     sections: [
+      { blockType: 'cards', ...COMMUNITY_SERVICE_CARDS },
+      {
+        blockType: 'imageText',
+        heading: 'Lunch club',
+        image: 'lunch-club.jpg',
+        body: `Every **Monday and Tuesday from 10.30am**, older members come together for a hot vegetarian lunch, chai and conversation, with table tennis and gentle activities alongside.
+
+There is no need to book for your first visit: just come along. If you need help with transport, let us know and we will try to find a volunteer driver.`,
+      },
+      {
+        blockType: 'imageText',
+        heading: 'Serving young and old',
+        image: 'shakha.jpg',
+        imageSide: 'left',
+        body: `**For children and young people:** Shakha family games on Sundays, children’s theatre and festival plays, bhajans, dance and language classes, and chances for teenagers to volunteer at festivals.
+
+**For seniors:** the lunch club, table tennis, outings through the year, and a friendly phone call for anyone who lives alone or cannot get to the Mandir.`,
+      },
       {
         blockType: 'text',
-        body: `Bharat Hindu Samaj is more than a place of worship. Each week our hall hosts yoga, meditation, dance, language classes, sport, bhajans and our lunch club, almost all run by volunteers and free for members.
+        heading: 'Help and advice',
+        body: `Not sure where to turn? Speak to any committee member or send us a message. We can listen, help you fill in a form, and point you to the right local service, from benefits and housing to health and caring.
 
-- **Classes and activities** — see the weekly timetable on our activities page.
-- **Charity work** — food bank, soup kitchen and community support.
-- **Volunteering** — kitchens, festivals, teaching and the new Mandir project.
-- **News** — the latest from the Samaj and the appeal.`,
+Everything you tell us is kept confidential.`,
       },
-      { blockType: 'callToAction', heading: 'See the weekly timetable', label: 'Classes and activities', href: '/activities' },
+      { blockType: 'callToAction', heading: 'Find a class or activity', text: 'Badminton, yoga, dance, languages and more, through the week.', label: 'Classes and sport', href: '/activities' },
+    ],
+  },
+  {
+    slug: 'health-wellbeing',
+    title: 'Health and wellbeing',
+    eyebrow: 'Community services',
+    intro: 'Looking after body, mind and spirit, together. Sessions are open to everyone, and most are free for members.',
+    hero: 'dementia-support.jpg',
+    sections: [
+      {
+        blockType: 'imageText',
+        heading: 'Move: gentle exercise for every age',
+        image: 'table-tennis.jpg',
+        body: `- **Yoga** on Sunday mornings, suitable for beginners
+- **Tai Chi** on Wednesday evenings, for balance and calm
+- **Table tennis for seniors** on Mondays and Tuesdays
+- **Badminton** in the sports hall at weekends
+
+Chairs are available for anyone who prefers seated exercise. See times on the [classes and sport page](/activities).`,
+      },
+      {
+        blockType: 'text',
+        heading: 'Mind: calm and connection',
+        body: `**Meditation** follows yoga on Sunday mornings: half an hour of stillness, guided by a volunteer teacher.
+
+Loneliness affects health as much as illness does. The lunch club, bhajans and our festivals are open to everyone: come for the food, stay for the friendship.`,
+      },
+      {
+        blockType: 'imageText',
+        heading: 'Memory café and dementia support',
+        image: 'dementia-support.jpg',
+        imageSide: 'left',
+        body: `Our **Alzheimer’s support group** meets on alternate Wednesday mornings. People living with dementia and the family members who care for them share a cup of chai, music and activities in a relaxed, understanding setting.
+
+We also hold **dementia awareness sessions** so that more of our volunteers know how to help.`,
+      },
+      {
+        blockType: 'text',
+        heading: 'Carers and families',
+        body: `Caring for a parent, partner or child can be lonely. Our carers’ coffee mornings are a chance to talk with people who understand, and to find out what help is available locally.
+
+Ask at the Mandir office or send us a message to be told about the next session.`,
+      },
+      {
+        blockType: 'faq',
+        heading: 'Health talks and training',
+        items: [
+          { question: 'Health awareness talks', answer: 'From time to time we invite doctors, nurses and NHS teams to talk about health topics that matter to our community, such as diabetes, heart health and healthy vegetarian eating. Talks are announced on the events page.' },
+          { question: 'First-aid training', answer: 'Volunteers can train as first aiders, so that there is always someone ready to help at festivals and busy events.' },
+          { question: 'Healthy food', answer: 'Our kitchen serves fresh vegetarian food at the lunch club and festivals, and we aim to offer lighter options for people watching their sugar, salt or fat.' },
+        ],
+      },
+      {
+        blockType: 'text',
+        heading: 'If you need help now',
+        body: `- In an emergency, call **999**.
+- For urgent medical advice, call **NHS 111** or visit [111.nhs.uk](https://111.nhs.uk).
+- If you are struggling to cope, call **Samaritans** free on **116 123**, any time, day or night.
+
+You can also speak in confidence to any committee member, who will help you find the right support.`,
+      },
+      { blockType: 'callToAction', heading: 'See class times', text: 'Yoga, Tai Chi, meditation and sport through the week.', label: 'Classes and sport', href: '/activities' },
     ],
   },
   {

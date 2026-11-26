@@ -1,5 +1,5 @@
 import type { GlobalConfig } from 'payload'
-import { adminOnly, contentEditorField, contentEditors, hasRole } from '@/access/roles'
+import { adminOnly, contentEditorField, contentEditors, hasRole, isStaff } from '@/access/roles'
 import { auditGlobalAfterChange } from '@/hooks/audit'
 import { MAJOR_DEFAULTS, readyForReviewField, requireApproverToPublishGlobal, trackGlobalChangeRequest } from '@/hooks/approval'
 import { revalidateGlobal } from '@/hooks/revalidate'
@@ -100,7 +100,8 @@ export const SiteSettings: GlobalConfig = {
             {
               name: 'bank',
               type: 'group',
-              access: { read: () => true, update: ({ req }) => hasRole(req.user, 'administrator', 'editor', 'treasurer') },
+              // Not in the public API: the donate flow reads them on the server and emails them to the donor
+              access: { read: ({ req }) => isStaff(req.user), update: ({ req }) => hasRole(req.user, 'administrator', 'editor', 'treasurer') },
               fields: [
                 { name: 'accountName', type: 'text' },
                 { name: 'sortCode', type: 'text' },
@@ -274,12 +275,18 @@ export const HomePage: GlobalConfig = {
     {
       name: 'activityCards',
       type: 'array',
+      label: 'Community picture cards',
+      labels: { singular: 'Picture card', plural: 'Picture cards' },
       maxRows: 6,
+      admin: {
+        description: 'The six photo cards under "Fifty years of worship, service and togetherness". Click a card to open it, then change its photo, words or link.',
+        components: { RowLabel: '@/components/admin/CardRowLabel#CardRowLabel' },
+      },
       fields: [
-        { name: 'title', type: 'text', required: true },
-        { name: 'text', type: 'text' },
-        { name: 'image', type: 'upload', relationTo: 'media' },
-        { name: 'href', type: 'text' },
+        { name: 'title', type: 'text', required: true, label: 'Card title' },
+        { name: 'text', type: 'text', label: 'Short description' },
+        { name: 'image', type: 'upload', relationTo: 'media', label: 'Photo', admin: { description: 'Choose an existing photo or upload a new one. Landscape photos work best.' } },
+        { name: 'href', type: 'text', label: 'Link (page the card opens)', admin: { description: 'A page on this site, e.g. /activities or /charity' } },
       ],
     },
     {

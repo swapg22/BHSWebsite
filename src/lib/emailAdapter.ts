@@ -30,6 +30,9 @@ export function emailAdapter() {
       transportOptions: {
         host: process.env.SMTP_HOST,
         port: Number(process.env.SMTP_PORT || 587),
+        // Port 465 is TLS from the start; on 587 the connection must upgrade to TLS or the email is not sent
+        secure: Number(process.env.SMTP_PORT) === 465,
+        requireTLS: Number(process.env.SMTP_PORT) !== 465,
         auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
       },
     })

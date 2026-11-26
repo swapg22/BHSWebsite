@@ -22,15 +22,6 @@ export const metadata: Metadata = {
 }
 export const revalidate = 300
 
-/** Our own photographs: the Mandir life the new building is for. */
-const MEMORIES = [
-  { src: '/images/ram-darbar.jpg', alt: 'The murtis of Shree Ram, Sita and Lakshman in the Mandir, dressed in yellow and red', caption: 'Shree Ram Darbar, installed in 1995' },
-  { src: '/images/aarti-thali.jpg', alt: 'An aarti thali with lit diyas on marigold petals', caption: 'Aarti, twice every day' },
-  { src: '/images/bhajan-children.jpg', alt: 'Children singing at a microphone with families seated behind them in the Mandir', caption: 'The next generation of bhajans' },
-  { src: '/images/arrival-1972.jpg', alt: 'Black and white photograph of Ugandan Asian families arriving by plane in 1972', caption: 'Where it began: 1972 arrivals' },
-  { src: '/images/lunch-club.jpg', alt: 'Seniors enjoying a festive meal at the lunch club', caption: 'Seva and friendship' },
-]
-
 const FAQ = [
   { q: 'Where will the new Mandir be?', a: 'On our present site, keeping the name Bharat Hindu Samaj, so that the Mandir stays where families have worshipped for decades.' },
   { q: 'What will it look like?', a: 'The pictures on this page are concepts to show the spirit of the project. The design will be developed with a temple architect (sthapati) and shared with members before any planning application.' },
@@ -143,23 +134,6 @@ export default async function NewMandirPage() {
               </ol>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Our Mandir today: our own photographs */}
-      <section aria-labelledby="memories-title" className="bg-ivory-100 py-16 sm:py-24">
-        <div className="container-page">
-          <SectionHeading eyebrow="What we carry forward" id="memories-title" title="The life of our Mandir" intro="Fifty years of darshan, bhajans, seva and friendship. The new Mandir is a home for all of it, and for the generations to come." />
-          <ul className="reveal-stagger grid grid-cols-2 gap-4 md:grid-cols-5">
-            {MEMORIES.map((m, i) => (
-              <li key={m.src} className={i === 0 ? 'col-span-2 md:col-span-1' : ''}>
-                <figure className="torana sheen lift group relative aspect-[3/4] bg-kumkum-900">
-                  <Image src={m.src} alt={m.alt} fill sizes="(min-width: 768px) 20vw, 50vw" className="object-cover transition-transform duration-[1.2s] group-hover:scale-110" />
-                  <figcaption className="scrim-bottom absolute inset-x-0 bottom-0 px-4 pb-4 pt-12 font-serif text-lg text-ivory-50">{m.caption}</figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

@@ -105,7 +105,7 @@ export default async function HomePage() {
               {home.stats.map((s, i) => (
                 <div key={s.label} className={`lift relative flex flex-col-reverse overflow-hidden rounded-3xl px-6 py-7 shadow-[0_18px_40px_-22px_rgb(0_0_0/0.8)] ${STAT_TONES[i % STAT_TONES.length]}`}>
                   <span aria-hidden="true" className="absolute -right-6 -top-6 h-20 w-20 rounded-full border border-current opacity-20" />
-                  <dt className="mt-2 font-medium opacity-90">{s.label}</dt>
+                  <dt className="mt-2 font-medium">{s.label}</dt>
                   <dd className="font-serif text-5xl font-semibold">
                     <CountUp value={s.value} />
                   </dd>
@@ -113,17 +113,17 @@ export default async function HomePage() {
               ))}
             </dl>
           )}
-          <ul className="reveal-stagger relative mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-5">
+          <ul className="reveal-stagger relative mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
             {(home.activityCards ?? []).map((c) => {
               const img = mediaUrl(c.image as Media, 'card')
               return (
                 <li key={c.title}>
-                  <Link href={c.href ?? '/activities'} className="torana sheen lift group relative block aspect-[3/4] bg-kumkum-900 ring-2 ring-gold-500/50 hover:ring-marigold-500">
-                    {img && <Image src={img} alt="" fill sizes="(min-width: 1024px) 20vw, 50vw" className="object-cover opacity-90 transition-transform duration-[1.2s] group-hover:scale-110" />}
+                  <Link href={c.href ?? '/activities'} className="torana sheen lift group relative block aspect-[3/4] bg-kumkum-900 ring-2 ring-gold-500/50 hover:ring-marigold-500 sm:aspect-[4/3]">
+                    {img && <Image src={img} alt="" fill sizes="(min-width: 1024px) 33vw, 50vw" className="object-cover opacity-90 transition-transform duration-[1.2s] group-hover:scale-110" />}
                     <span className="scrim-bottom absolute inset-0" aria-hidden="true" />
-                    <span className="absolute inset-x-0 bottom-0 p-5 text-ivory-50">
-                      <span className="block font-serif text-2xl transition-colors group-hover:text-marigold-300">{c.title}</span>
-                      {c.text && <span className="mt-1 block text-sm text-ivory-200">{c.text}</span>}
+                    <span className="absolute inset-x-0 bottom-0 p-3.5 text-ivory-50 sm:p-5">
+                      <span className="block font-serif text-xl leading-tight transition-colors group-hover:text-marigold-300 sm:text-2xl">{c.title}</span>
+                      {c.text && <span className="mt-1 block text-xs leading-snug text-ivory-200 sm:text-sm">{c.text}</span>}
                     </span>
                   </Link>
                 </li>

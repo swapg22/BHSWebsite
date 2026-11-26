@@ -1,16 +1,28 @@
 /**
  * Converts simple markdown-like text into Payload's Lexical rich text JSON for seeding.
- * Supports: "## " / "### " headings, "- " bullet lists, "> " quotes, **bold**, blank-line paragraphs.
+ * Supports: "## " / "### " headings, "- " bullet lists, "> " quotes, **bold**, [links](url), blank-line paragraphs.
  */
 
 type Node = Record<string, unknown>
 
-function textNodes(line: string): Node[] {
-  const parts = line.split(/(\*\*[^*]+\*\*)/g).filter(Boolean)
+function plain(text: string): Node[] {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean)
   return parts.map((p) => {
     const bold = p.startsWith('**') && p.endsWith('**')
     return { type: 'text', text: bold ? p.slice(2, -2) : p, format: bold ? 1 : 0, detail: 0, mode: 'normal', style: '', version: 1 }
   })
+}
+
+/** Text with **bold** and [links](https://…); external links open in a new tab. */
+function textNodes(line: string): Node[] {
+  return line
+    .split(/(\[[^\]]+\]\([^)\s]+\))/g)
+    .filter(Boolean)
+    .flatMap((part) => {
+      const m = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/)
+      if (!m) return plain(part)
+      return [{ type: 'link', fields: { linkType: 'custom', url: m[2], newTab: /^https?:/.test(m[2]) }, children: plain(m[1]), direction: 'ltr', format: '', indent: 0, version: 3 }]
+    })
 }
 
 const block = (type: string, children: Node[], extra: Node = {}): Node => ({

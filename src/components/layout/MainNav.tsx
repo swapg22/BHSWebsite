@@ -3,7 +3,8 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, Menu, X } from 'lucide-react'
+import { createPortal } from 'react-dom'
+import { ChevronDown, HandHeart, Menu, UserRound, X } from 'lucide-react'
 import type { NavGroup } from './nav'
 
 export function MainNav({ groups, signedIn }: { groups: NavGroup[]; signedIn: boolean }) {
@@ -11,6 +12,7 @@ export function MainNav({ groups, signedIn }: { groups: NavGroup[]; signedIn: bo
   const [mobile, setMobile] = useState(false)
   const pathname = usePathname()
   const navRef = useRef<HTMLElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
 
   // Close menus when the route changes (adjusting state during render, not in an effect)
   const [lastPath, setLastPath] = useState(pathname)
@@ -104,6 +106,7 @@ export function MainNav({ groups, signedIn }: { groups: NavGroup[]; signedIn: bo
           Donate
         </Link>
         <button
+          ref={triggerRef}
           type="button"
           onClick={() => setMobile(true)}
           aria-expanded={mobile}
@@ -115,50 +118,147 @@ export function MainNav({ groups, signedIn }: { groups: NavGroup[]; signedIn: bo
         </button>
       </div>
 
-      {mobile && (
-        <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-50 overflow-y-auto bg-ivory-100 xl:hidden">
-          <div className="container-page flex h-[4.5rem] items-center justify-between">
-            <span className="font-serif text-xl font-semibold">Menu</span>
-            <button type="button" onClick={() => setMobile(false)} className="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-ivory-400 hover:bg-ivory-200" autoFocus>
-              <X aria-hidden="true" className="h-5 w-5" />
-              <span className="sr-only">Close menu</span>
-            </button>
-          </div>
-          <div className="container-page pb-10">
-            <div className="mb-6 grid grid-cols-2 gap-3">
-              <Link href="/donate" className="flex min-h-12 items-center justify-center rounded-full bg-kumkum-700 font-semibold text-white">
-                Donate
-              </Link>
-              <Link href="/membership" className="flex min-h-12 items-center justify-center rounded-full border border-gold-500/60 bg-ivory-50 font-semibold text-kumkum-800">
-                Join
-              </Link>
-            </div>
-            <ul className="divide-y divide-ivory-300 border-y border-ivory-300">
-              {groups.map((g) => (
-                <li key={g.label} className="py-3">
-                  <Link href={g.href} className="block py-2 font-serif text-2xl text-charcoal-900">
-                    {g.label}
-                  </Link>
-                  {g.items && (
-                    <ul className="mt-1 grid gap-1 pl-1">
-                      {g.items.map((i) => (
-                        <li key={i.href}>
-                          <Link href={i.href} className="block py-2 text-charcoal-600 hover:text-kumkum-800">
-                            {i.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-            </ul>
-            <Link href="/account" className="mt-6 block py-2 font-semibold text-kumkum-800">
-              {signedIn ? 'My account' : 'Member sign in'}
-            </Link>
-          </div>
-        </div>
-      )}
+      {/* Rendered into <body>: the header's backdrop blur would otherwise clip a fixed panel to the header's height */}
+      {mobile &&
+        createPortal(
+          <MobileMenu
+            groups={groups}
+            signedIn={signedIn}
+            isActive={isActive}
+            onClose={() => {
+              setMobile(false)
+              triggerRef.current?.focus()
+            }}
+          />,
+          document.body,
+        )}
     </>
+  )
+}
+
+/** Full-screen phone and tablet menu: each section folds open, focus stays inside until it closes. */
+function MobileMenu({
+  groups,
+  signedIn,
+  isActive,
+  onClose,
+}: {
+  groups: NavGroup[]
+  signedIn: boolean
+  isActive: (href: string) => boolean
+  onClose: () => void
+}) {
+  const panelRef = useRef<HTMLDivElement>(null)
+  const [expanded, setExpanded] = useState<string | null>(() => groups.find((g) => g.items && isActive(g.href))?.label ?? null)
+
+  useEffect(() => {
+    const panel = panelRef.current
+    if (!panel) return
+    panel.querySelector<HTMLElement>('[data-autofocus]')?.focus()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab') return
+      const items = panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+      if (!items.length) return
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+    panel.addEventListener('keydown', onKey)
+    return () => panel.removeEventListener('keydown', onKey)
+  }, [])
+
+  return (
+    <div
+      ref={panelRef}
+      id="mobile-menu"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu"
+      className="fixed inset-0 z-[100] flex flex-col bg-ivory-50 text-charcoal-900 xl:hidden"
+    >
+      <div className="flex h-16 shrink-0 items-center justify-between border-b border-ivory-300 bg-kumkum-900 px-4 text-ivory-50">
+        <span className="font-serif text-xl font-semibold">Menu</span>
+        <button
+          type="button"
+          data-autofocus
+          onClick={onClose}
+          className="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-ivory-50/40 hover:bg-white/10"
+        >
+          <X aria-hidden="true" className="h-5 w-5" />
+          <span className="sr-only">Close menu</span>
+        </button>
+      </div>
+
+      <div className="flex-1 overflow-y-auto overscroll-contain px-4 pb-10 pt-4">
+        <div className="grid grid-cols-3 gap-2">
+          <Link href="/donate" onClick={onClose} className="flex min-h-12 items-center justify-center rounded-full bg-kumkum-700 px-2 text-sm font-semibold text-white">
+            Donate
+          </Link>
+          <Link href="/membership" onClick={onClose} className="flex min-h-12 items-center justify-center rounded-full border border-gold-500/60 bg-white px-2 text-sm font-semibold text-kumkum-800">
+            Join
+          </Link>
+          <Link href="/volunteer" onClick={onClose} className="flex min-h-12 items-center justify-center gap-1 rounded-full border border-gold-500/60 bg-white px-2 text-sm font-semibold text-kumkum-800">
+            <HandHeart aria-hidden="true" className="h-4 w-4" />
+            Volunteer
+          </Link>
+        </div>
+
+        <ul className="mt-5 divide-y divide-ivory-300 rounded-2xl border border-ivory-300 bg-white">
+          {groups.map((g) =>
+            g.items ? (
+              <li key={g.label}>
+                <button
+                  type="button"
+                  aria-expanded={expanded === g.label}
+                  aria-controls={`mobile-${g.label}`}
+                  onClick={() => setExpanded(expanded === g.label ? null : g.label)}
+                  className="flex min-h-14 w-full cursor-pointer items-center justify-between px-4 text-left font-serif text-xl"
+                >
+                  {g.label}
+                  <ChevronDown aria-hidden="true" className={`h-5 w-5 text-kumkum-700 transition-transform ${expanded === g.label ? 'rotate-180' : ''}`} />
+                </button>
+                <ul id={`mobile-${g.label}`} hidden={expanded !== g.label} className="border-t border-ivory-200 bg-ivory-50 px-2 py-2">
+                  {g.items.map((i) => (
+                    <li key={i.href}>
+                      <Link
+                        href={i.href}
+                        onClick={onClose}
+                        aria-current={isActive(i.href) ? 'page' : undefined}
+                        className="block rounded-xl px-3 py-2.5 hover:bg-ivory-200"
+                      >
+                        <span className="block font-semibold">{i.label}</span>
+                        {i.description && <span className="block text-sm text-charcoal-500">{i.description}</span>}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li key={g.label}>
+                <Link
+                  href={g.href}
+                  onClick={onClose}
+                  aria-current={isActive(g.href) ? 'page' : undefined}
+                  className="flex min-h-14 items-center px-4 font-serif text-xl"
+                >
+                  {g.label}
+                </Link>
+              </li>
+            ),
+          )}
+        </ul>
+
+        <Link href="/account" onClick={onClose} className="mt-5 flex min-h-12 items-center gap-2 px-1 font-semibold text-kumkum-800">
+          <UserRound aria-hidden="true" className="h-5 w-5" />
+          {signedIn ? 'My account' : 'Member sign in'}
+        </Link>
+      </div>
+    </div>
   )
 }

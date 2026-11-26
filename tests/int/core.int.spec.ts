@@ -224,3 +224,62 @@ describe('bookings (FR-15, FR-35, FR-37)', () => {
     expect(asGuest.ok && asGuest.value.booking.amount).toBe(10000)
   })
 })
+
+describe('security: what each kind of user can reach (OWASP A01 broken access control)', () => {
+  it('signed-out visitors cannot list any private records', async () => {
+    for (const collection of ['members', 'donations', 'payments', 'pledges', 'bookings', 'users', 'audit-log', 'email-outbox', 'volunteers', 'contact-messages', 'newsletter-subscribers', 'change-requests'] as const) {
+      await expect(payload.find({ collection, overrideAccess: false }), collection).rejects.toThrow()
+    }
+    await expect(payload.findGlobal({ slug: 'approval-settings', overrideAccess: false })).rejects.toThrow()
+  })
+
+  it('volunteer sign-up names and contact details are hidden from the public', async () => {
+    const shift = await payload.create({
+      collection: 'volunteer-shifts',
+      data: { title: 'Kitchen', startsAt: new Date().toISOString(), endsAt: new Date(Date.now() + 36e5).toISOString(), slots: 4, signups: [{ name: 'Private Person', email: 'private@test.test' }] },
+      overrideAccess: true,
+    })
+    const pub = await payload.findByID({ collection: 'volunteer-shifts', id: shift.id, overrideAccess: false })
+    expect(JSON.stringify(pub)).not.toContain('private@test.test')
+    const asEditor = await payload.findByID({ collection: 'volunteer-shifts', id: shift.id, user: editor, overrideAccess: false })
+    expect(asEditor.signups?.[0]?.email).toBe('private@test.test')
+  })
+
+  it('bank details are not in the public API, only for staff', async () => {
+    await payload.updateGlobal({ slug: 'site-settings', data: { address: 'Rock Road, Peterborough', standardTimes: { weekdays: '9am', weekends: '9am', aarti: '7pm' }, bank: { accountName: 'BHS', sortCode: '00-00-00', accountNumber: '12345678' } } as never, overrideAccess: true, context: ctx })
+    const pub = await payload.findGlobal({ slug: 'site-settings', overrideAccess: false })
+    expect(JSON.stringify(pub)).not.toContain('12345678')
+    const asTreasurer = await payload.findGlobal({ slug: 'site-settings', user: { ...treasurer, collection: 'users' } as never, overrideAccess: false })
+    expect((asTreasurer as { bank?: { accountNumber?: string } }).bank?.accountNumber).toBe('12345678')
+  })
+
+  it('editors cannot promote themselves, create staff or read the audit log', async () => {
+    const updated = await payload.update({ collection: 'users', id: editor.id, data: { roles: ['administrator'] }, user: editor, overrideAccess: false, context: ctx })
+    expect(updated.roles).toEqual(['editor'])
+    await expect(payload.create({ collection: 'users', data: { email: 'x@test.test', password: 'Test-password-123', name: 'X', roles: ['editor'] }, user: editor, overrideAccess: false, context: ctx })).rejects.toThrow()
+    await expect(payload.find({ collection: 'audit-log', user: editor, overrideAccess: false })).rejects.toThrow()
+    await expect(payload.find({ collection: 'users', user: editor, overrideAccess: false })).resolves.toMatchObject({ totalDocs: 1 })
+  })
+
+  it('a member cannot read or change another member', async () => {
+    const other = await payload.find({ collection: 'members', where: { email: { equals: 'b@test.test' } }, user: memberA, overrideAccess: false })
+    expect(other.totalDocs).toBe(0)
+    await expect(payload.update({ collection: 'members', id: memberB.id, data: { firstName: 'Hacked' }, user: memberA, overrideAccess: false })).rejects.toThrow()
+  })
+
+  it('the availability calendar rejects bad input and shows times only, never names', async () => {
+    const { GET } = await import('@/app/(frontend)/availability/month/route')
+    expect((await GET(new Request('http://x/availability/month?month=2026-13&venue=main-hall'))).status).toBe(400)
+    expect((await GET(new Request("http://x/availability/month?month=2026-12&venue=main-hall' OR 1=1"))).status).toBe(400)
+    expect((await GET(new Request('http://x/availability/month?month=1999-01&venue=main-hall'))).status).toBe(400)
+    const month = new Date(Date.now() + 40 * 864e5).toISOString().slice(0, 7)
+    const res = await GET(new Request(`http://x/availability/month?month=${month}&venue=main-hall`))
+    expect(res.status).toBe(200)
+    const body = await res.json()
+    expect(Object.keys(body.days).length).toBeGreaterThan(27)
+    for (const d of Object.values(body.days) as { status: string; busy: object[] }[]) {
+      expect(['free', 'partial', 'full']).toContain(d.status)
+      for (const b of d.busy) expect(Object.keys(b).sort()).toEqual(['end', 'start'])
+    }
+  })
+})

@@ -7,7 +7,7 @@ import { formatGBP } from '@/lib/money'
 import { SERVICE_CATEGORY_LABELS } from '@/lib/labels'
 import { PageHeader, ButtonLink, Badge } from '@/components/ui'
 
-export const metadata: Metadata = { title: 'Services and bookings', description: 'Poojas and ceremonies, hall and kitchen hire, classes and lunch club at Bharat Hindu Samaj, with prices and online booking.' }
+export const metadata: Metadata = { title: 'Services and bookings', description: 'Poojas and ceremonies, and hall and kitchen hire at Bharat Hindu Samaj, with prices, free dates and online booking requests.' }
 export const revalidate = 300
 
 const price = (s: Service, member: boolean) => {
@@ -18,11 +18,10 @@ const price = (s: Service, member: boolean) => {
 
 export default async function ServicesPage() {
   const payload = await getPayloadClient()
-  const { docs } = await payload.find({ collection: 'services', where: { availability: { equals: 'active' } }, sort: 'sortOrder', limit: 200, depth: 0 })
+  const { docs } = await payload.find({ collection: 'services', where: { availability: { equals: 'active' }, _status: { equals: 'published' } }, sort: 'sortOrder', limit: 200, depth: 0 })
   const by = (c: string) => docs.filter((s) => s.category === c)
   const poojas = by('pooja')
   const halls = by('hall')
-  const meals = by('meal')
 
   return (
     <>
@@ -35,8 +34,8 @@ export default async function ServicesPage() {
           {[
             ['#pooja', 'Poojas & ceremonies'],
             ['#hall', 'Hall & kitchen hire'],
-            ['#meal', 'Lunch club'],
-            ['/activities', 'Classes & activities'],
+            ['/community', 'Lunch club & community services'],
+            ['/activities', 'Classes & sport'],
           ].map(([href, label]) => (
             <Link key={href} href={href} className="inline-flex min-h-11 items-center rounded-full border border-ivory-400 bg-white px-4 text-sm font-semibold hover:border-charcoal-400">
               {label}
@@ -127,7 +126,7 @@ export default async function ServicesPage() {
                     </div>
                   </div>
                   <ButtonLink href={`/book/${s.slug}`} className="shrink-0">
-                    Check dates
+                    See free dates
                   </ButtonLink>
                 </li>
               ))}
@@ -135,26 +134,21 @@ export default async function ServicesPage() {
           </div>
         </section>
 
-        <section id="meal" aria-labelledby="meal-title" className="scroll-mt-28">
-          <h2 id="meal-title" className="text-3xl sm:text-4xl">
-            {SERVICE_CATEGORY_LABELS.meal}
+        <section aria-labelledby="community-link-title" className="rounded-3xl bg-ivory-200/70 p-6 sm:p-8">
+          <h2 id="community-link-title" className="text-2xl sm:text-3xl">
+            Looking for the lunch club or a class?
           </h2>
-          <ul className="mt-8 grid gap-5 md:grid-cols-2">
-            {meals.map((s) => (
-              <li key={s.id} className="card flex flex-col p-6">
-                <h3 className="font-serif text-2xl">{s.name}</h3>
-                <p className="mt-1 text-charcoal-600">
-                  {(s.availableDays ?? []).map((d) => d[0].toUpperCase() + d.slice(1)).join(' and ')} · {s.earliestTime}–{s.latestTime}
-                </p>
-                {s.summary && <p className="mt-2 text-charcoal-600">{s.summary}</p>}
-                <div className="mt-5">
-                  <ButtonLink href={`/book/${s.slug}`} variant="secondary">
-                    Reserve a place
-                  </ButtonLink>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-2 text-charcoal-700">
+            The lunch club, support groups and help for families are under{' '}
+            <Link href="/community" className="font-semibold text-kumkum-800 underline">
+              Community services
+            </Link>
+            ; badminton, yoga, dance and languages are under{' '}
+            <Link href="/activities" className="font-semibold text-kumkum-800 underline">
+              Classes and sport
+            </Link>
+            .
+          </p>
         </section>
       </div>
     </>

@@ -5,6 +5,7 @@ import { useActionState, useEffect, useMemo, useRef, useState } from 'react'
 import { bookService } from '@/app/(frontend)/actions/booking'
 import { Checkbox, FormGuardFields, FormMessage, Select, SubmitButton, TextArea, TextField } from '@/components/forms'
 import type { FormState } from '@/lib/formGuard'
+import { AvailabilityCalendar } from '@/components/AvailabilityCalendar'
 import { formatGBP } from '@/lib/money'
 
 interface ServiceInfo {
@@ -90,6 +91,12 @@ export function ServiceBookingForm({ token, service, isMember, minDate, maxDate,
 
       <fieldset className="card space-y-5 p-6">
         <legend className="float-left mb-2 w-full font-serif text-2xl">When</legend>
+        {!isClass && venue !== 'home' && (
+          <div className="clear-both">
+            <p className="mb-2 text-charcoal-700">Check which dates are free, then choose a day to see start times.</p>
+            <AvailabilityCalendar venue={venue === 'either' ? 'mandir' : venue} minDate={minDate} maxDate={maxDate} selected={date} onPick={setDate} />
+          </div>
+        )}
         <TextField
           name="date"
           type="date"

@@ -2176,11 +2176,20 @@ export interface HomePage {
         id?: string | null;
       }[]
     | null;
+  /**
+   * The six photo cards under "Fifty years of worship, service and togetherness". Click a card to open it, then change its photo, words or link.
+   */
   activityCards?:
     | {
         title: string;
         text?: string | null;
+        /**
+         * Choose an existing photo or upload a new one. Landscape photos work best.
+         */
         image?: (number | null) | Media;
+        /**
+         * A page on this site, e.g. /activities or /charity
+         */
         href?: string | null;
         id?: string | null;
       }[]

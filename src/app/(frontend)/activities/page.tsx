@@ -5,7 +5,7 @@ import { getPayloadClient } from '@/lib/data'
 import { formatGBP } from '@/lib/money'
 import { PageHeader, Badge } from '@/components/ui'
 
-export const metadata: Metadata = { title: 'Classes and activities', description: 'Weekly yoga, dance, language classes, bhajans, sport and clubs at Bharat Hindu Samaj — free for members.' }
+export const metadata: Metadata = { title: 'Classes and sport', description: 'Weekly badminton, table tennis, yoga, dance, language classes and bhajans at Bharat Hindu Samaj, mostly free for members.' }
 export const revalidate = 300
 
 const ORDER = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
@@ -15,70 +15,97 @@ const t12 = (t: string) => {
   return `${h % 12 || 12}${m ? `.${String(m).padStart(2, '0')}` : ''}${h < 12 ? 'am' : 'pm'}`
 }
 
+/** Each class appears once, in the first group whose words match its name. */
+const GROUPS: { id: string; title: string; intro: string; match: RegExp }[] = [
+  { id: 'sport', title: 'Sport and games', intro: 'Courts and tables in our sports hall, and games for the whole family.', match: /badminton|table tennis|shakha|cricket|games/i },
+  { id: 'fitness', title: 'Fitness and mindfulness', intro: 'Gentle exercise and stillness for body and mind, suitable for beginners.', match: /yoga|tai chi|meditation|fitness|zumba/i },
+  { id: 'dance', title: 'Dance, music and culture', intro: 'Learn, perform and celebrate, from first steps to festival stage.', match: /dance|music|theatre|drama|art/i },
+  { id: 'learning', title: 'Languages and learning', intro: 'Keep our languages and stories alive for the next generation.', match: /class|hindi|gujarati|sanskrit|tamil|telugu|language/i },
+  { id: 'devotion', title: 'Bhajans and satsang', intro: 'Sing and pray together. Everyone is welcome to join in.', match: /bhajan|satsang|chalisa|kirtan|path/i },
+]
+
 export default async function ActivitiesPage() {
   const payload = await getPayloadClient()
-  const { docs } = await payload.find({ collection: 'services', where: { and: [{ category: { in: ['class', 'meal'] } }, { availability: { equals: 'active' } }] }, sort: 'sortOrder', limit: 100, depth: 0 })
-  const byDay = ORDER.map((d) => ({ day: d, items: docs.filter((s) => (s.availableDays ?? []).includes(d as never)).sort((a, b) => (a.earliestTime ?? '').localeCompare(b.earliestTime ?? '')) }))
+  // Lunch club and support groups belong to Community services and Health & wellbeing, not here
+  const { docs } = await payload.find({
+    collection: 'services',
+    where: { and: [{ category: { equals: 'class' } }, { availability: { equals: 'active' } }, { _status: { equals: 'published' } }, { name: { not_like: 'support group' } }] },
+    sort: 'sortOrder',
+    limit: 100,
+    depth: 0,
+  })
+  const placed = new Set<number>()
+  const groups = GROUPS.map((g) => {
+    const items = docs.filter((s) => !placed.has(s.id) && g.match.test(s.name))
+    items.forEach((s) => placed.add(s.id))
+    return { ...g, items }
+  })
+  const other = docs.filter((s) => !placed.has(s.id))
+  if (other.length) groups.push({ id: 'more', title: 'More activities', intro: 'Other regular sessions at the Mandir.', match: /.*/, items: other })
+  const shown = groups.filter((g) => g.items.length)
 
   return (
     <>
-      <PageHeader eyebrow="Be active @ BHS" title="Classes and activities" intro="Be active, stay social: badminton, Bollywood beats, language lessons, lunch club, table tennis and more — free for BHS members unless shown. A voluntary £1 per session helps keep activities running." />
-      <div className="container-page py-14">
-        <div className="grid gap-6 lg:grid-cols-7">
-          {byDay.map(({ day, items }) => (
-            <section key={day} aria-labelledby={`day-${day}`} className="lg:col-span-1">
-              <h2 id={`day-${day}`} className="mb-3 border-b-2 border-kumkum-600 pb-2 font-serif text-2xl">
-                {label(day)}
-              </h2>
-              <ul className="space-y-3">
-                {items.length === 0 && <li className="text-sm text-charcoal-500">Mandir open as usual</li>}
-                {items.map((s) => (
-                  <li key={s.id} className="rounded-2xl border border-ivory-300 bg-white p-4">
-                    <p className="text-sm font-semibold text-kumkum-800">
+      <PageHeader eyebrow="Be active @ BHS" title="Classes and sport" intro="Be active, stay social. Most sessions are free for BHS members; a voluntary £1 per session helps keep them running. Sign up so the organiser knows you are coming." />
+      <div className="container-page py-12 sm:py-14">
+        <nav aria-label="Jump to a type of activity" className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+          <ul className="flex gap-2 pb-1 sm:flex-wrap">
+            {shown.map((g) => (
+              <li key={g.id} className="shrink-0">
+                <a href={`#${g.id}`} className="inline-flex min-h-11 items-center rounded-full border border-kumkum-200 bg-white px-4 text-sm font-semibold text-kumkum-800 hover:border-kumkum-700">
+                  {g.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {shown.map((g) => (
+          <section key={g.id} id={g.id} aria-labelledby={`${g.id}-title`} className="mt-12 scroll-mt-28">
+            <h2 id={`${g.id}-title`} className="text-3xl sm:text-4xl">
+              {g.title}
+            </h2>
+            <p className="mt-2 max-w-2xl text-charcoal-600">{g.intro}</p>
+            <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {g.items.map((s) => {
+                const days = [...(s.availableDays ?? [])].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b))
+                return (
+                  <li key={s.id} className="card flex flex-col p-6">
+                    <div className="flex flex-wrap gap-2">
+                      {days.map((d) => (
+                        <Badge key={d} tone="neutral">
+                          {label(d).slice(0, 3)}
+                        </Badge>
+                      ))}
+                    </div>
+                    <h3 className="mt-3 font-serif text-2xl leading-tight">{s.name}</h3>
+                    <p className="mt-1 font-semibold text-kumkum-800">
                       {t12(s.earliestTime ?? '')}–{t12(s.latestTime ?? '')}
                     </p>
-                    <p className="mt-0.5 font-semibold leading-snug">{s.name}</p>
-                    <p className="mt-1 text-sm text-charcoal-600">{s.memberPrice ? `${formatGBP(s.memberPrice)} ${s.priceUnit}` : 'Free for members'}</p>
+                    {s.summary && <p className="mt-2 flex-1 text-sm text-charcoal-600">{s.summary}</p>}
+                    <p className="mt-3 text-sm text-charcoal-600">{s.memberPrice ? `${formatGBP(s.memberPrice)} ${s.priceUnit ?? ''}`.trim() : 'Free for members'}</p>
+                    <Link href={`/book/${s.slug}`} className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full border border-kumkum-200 font-semibold text-kumkum-800 hover:border-kumkum-700 hover:bg-kumkum-50">
+                      Sign up<span className="sr-only"> for {s.name}</span>
+                    </Link>
                   </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+                )
+              })}
+            </ul>
+          </section>
+        ))}
 
-        <h2 className="mt-20 text-3xl sm:text-4xl">Join a class</h2>
-        <p className="mt-2 max-w-2xl text-charcoal-600">Sign up for a session so the organiser knows you are coming. Organisers keep a register for safety.</p>
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {docs.map((s) => (
-            <li key={s.id} className="card flex flex-col p-6">
-              <div className="flex flex-wrap gap-2">
-                {(s.availableDays ?? []).map((d) => (
-                  <Badge key={d} tone="neutral">
-                    {label(d).slice(0, 3)}
-                  </Badge>
-                ))}
-              </div>
-              <h3 className="mt-3 font-serif text-2xl">{s.name}</h3>
-              <p className="mt-1 text-charcoal-600">
-                {t12(s.earliestTime ?? '')}–{t12(s.latestTime ?? '')}
-              </p>
-              {s.summary && <p className="mt-2 flex-1 text-sm text-charcoal-600">{s.summary}</p>}
-              <Link href={`/book/${s.slug}`} className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full border border-kumkum-200 font-semibold text-kumkum-800 hover:border-kumkum-700 hover:bg-kumkum-50">
-                Sign up<span className="sr-only"> for {s.name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-16 grid items-center gap-8 rounded-3xl bg-ivory-200/70 p-8 lg:grid-cols-2">
+        <div className="mt-16 grid items-center gap-8 rounded-3xl bg-ivory-200/70 p-6 sm:p-8 lg:grid-cols-2">
           <div>
             <h2 className="text-3xl">Also at BHS</h2>
-            <ul className="mt-4 space-y-2 text-charcoal-700">
-              <li>Outdoor trips: beach trip and cricket in summer, picnic in September</li>
-              <li>Kids theatre, children’s Ganesh play and kids dance</li>
-              <li>Karaoke evenings — contact us for dates</li>
-              <li>First-aider training and dementia awareness sessions</li>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-charcoal-700">
+              <li>Summer outings: a beach trip, cricket and a family picnic</li>
+              <li>Children’s theatre and festival plays</li>
+              <li>Karaoke and social evenings</li>
             </ul>
+            <p className="mt-4 text-charcoal-700">
+              Looking for the lunch club or support groups? See <Link href="/community" className="font-semibold text-kumkum-800 underline">Community services</Link> and{' '}
+              <Link href="/health-wellbeing" className="font-semibold text-kumkum-800 underline">Health and wellbeing</Link>.
+            </p>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
             <Image src="/images/shakha.jpg" alt="Children and parents playing Shakha family games" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />

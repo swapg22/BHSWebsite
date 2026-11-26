@@ -19,7 +19,8 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://js.stripe.com`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https:",
+  // Every image is served from this site; Stripe's checkout script and the CMS avatars load their own
+  "img-src 'self' data: blob: https://*.stripe.com https://www.gravatar.com",
   "font-src 'self' data:",
   "connect-src 'self' https://api.stripe.com",
   'frame-src https://js.stripe.com https://checkout.stripe.com https://www.google.com https://www.youtube-nocookie.com',

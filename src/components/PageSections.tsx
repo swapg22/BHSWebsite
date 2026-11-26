@@ -1,3 +1,4 @@
+import { slugify } from '@/fields/slug'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Media, Page } from '@/payload-types'
@@ -15,7 +16,7 @@ export function PageSections({ sections }: { sections: Section[] }) {
         switch (s.blockType) {
           case 'text':
             return (
-              <section key={s.id ?? i} className="reveal">
+              <section key={s.id ?? i} id={s.heading ? slugify(s.heading) : undefined} className="reveal scroll-mt-28">
                 {s.heading && <h2 className="mb-5 text-3xl sm:text-4xl">{s.heading}</h2>}
                 <RichText data={s.body} className="text-lg text-charcoal-700" />
               </section>
@@ -24,7 +25,7 @@ export function PageSections({ sections }: { sections: Section[] }) {
             const img = mediaUrl(s.image as Media, 'card')
             const deity = (s.image as Media)?.deityImage
             return (
-              <section key={s.id ?? i} className="reveal grid items-center gap-10 lg:grid-cols-2">
+              <section key={s.id ?? i} id={s.heading ? slugify(s.heading) : undefined} className="reveal grid scroll-mt-28 items-center gap-10 lg:grid-cols-2">
                 <div className={s.imageSide === 'left' ? 'lg:order-2' : ''}>
                   {s.heading && <h2 className="mb-5 text-3xl sm:text-4xl">{s.heading}</h2>}
                   <RichText data={s.body} className="text-lg text-charcoal-700" />
@@ -42,7 +43,7 @@ export function PageSections({ sections }: { sections: Section[] }) {
           }
           case 'faq':
             return (
-              <section key={s.id ?? i} className="reveal">
+              <section key={s.id ?? i} id={s.heading ? slugify(s.heading) : undefined} className="reveal scroll-mt-28">
                 {s.heading && <h2 className="mb-6 text-3xl sm:text-4xl">{s.heading}</h2>}
                 <div className="divide-y divide-ivory-300 overflow-hidden rounded-3xl border border-ivory-300 bg-white">
                   {(s.items ?? []).map((item) => (
@@ -79,7 +80,7 @@ export function PageSections({ sections }: { sections: Section[] }) {
             )
           case 'cards':
             return (
-              <section key={s.id ?? i}>
+              <section key={s.id ?? i} id={s.heading ? slugify(s.heading) : undefined} className="scroll-mt-28">
                 {s.heading && <h2 className="mb-3 text-3xl sm:text-4xl">{s.heading}</h2>}
                 {s.intro && <p className="mb-8 max-w-3xl text-lg text-charcoal-700">{s.intro}</p>}
                 <ul className="reveal-stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

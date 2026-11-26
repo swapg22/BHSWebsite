@@ -50,15 +50,18 @@ export function TempleHero({ image, alt, heading, times }: { image: string; alt:
             ))}
           </dl>
           {times.overrideLabel && <p className="mt-3 animate-fade-up text-sm text-gold-300 [animation-delay:300ms]">{times.overrideLabel} times are shown above.</p>}
-          <div className="mt-6 flex animate-fade-up flex-wrap justify-center gap-3 [animation-delay:360ms] lg:justify-start">
-            <ButtonLink href="/donate" variant="marigold">
+          <div className="mx-auto mt-6 grid max-w-md animate-fade-up grid-cols-2 gap-2.5 [animation-delay:360ms] sm:flex sm:max-w-none sm:flex-wrap sm:justify-center sm:gap-3 lg:justify-start">
+            <ButtonLink href="/donate" variant="marigold" className="col-span-2">
               <LotusMark className="h-5 w-5" />
               Donate to the new Mandir
             </ButtonLink>
-            <ButtonLink href="/membership" variant="outline-light">
+            <ButtonLink href="/membership" variant="outline-light" className="!px-2 !text-[0.9rem] sm:!px-5 sm:!text-base">
               Join as a member
             </ButtonLink>
-            <ButtonLink href="/visit" variant="outline-light">
+            <ButtonLink href="/volunteer" variant="outline-light" className="!px-2 !text-[0.9rem] sm:!px-5 sm:!text-base">
+              Register to volunteer
+            </ButtonLink>
+            <ButtonLink href="/visit" variant="outline-light" className="col-span-2">
               Plan your visit
             </ButtonLink>
           </div>

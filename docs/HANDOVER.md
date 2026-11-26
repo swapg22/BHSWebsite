@@ -47,6 +47,10 @@ A lost authenticator: another administrator unticks "Two-factor sign-in enabled"
 - **Donor wall:** tick *Approved for display* on donations whose donors consented.
 - **Home page "What's on" ticker:** CMS → Settings → Home page → *What's on ticker*. Upcoming published events appear automatically (choose how many); add notices such as "Navratri garba every evening, 11–19 October" with an optional link and show-from / show-until dates. Turn the ticker off with *Show*. The welcome line beside the deities is *Hero heading* on the same page.
 - **New Mandir spaces:** CMS → Settings → New Mandir appeal → Vision → *Named spaces*. The list appears beside the site plan on the New Mandir page.
+- **Header banners:** CMS → Settings → Site settings & times → *Header banners*: the "Jai Sri Ram" greeting and the festival strip (leave its text blank to show the next two festivals automatically).
+- **Community picture cards:** CMS → Settings → Home page → *Community picture cards* (six cards). The Charity work, Community services and Health and wellbeing pages are under CMS → Content → Pages.
+- **Hall-hire calendar:** visitors see free, partly booked and fully booked days from bookings, published events and (once connected) the Google master calendar. See `docs/INTEGRATIONS.md`.
+- **Step-by-step guide for editors**, with screenshots: the "BHS website: editor's step-by-step guide" document; screenshots are regenerated with `npx playwright test -c tests/guide/playwright.guide.config.ts`.
 - **Gift Aid claim:** download the HMRC schedule, submit via Charities Online, then fill *Claimed in batch* on those donations so they are not claimed twice.
 
 ## Rollback
@@ -56,6 +60,9 @@ A lost authenticator: another administrator unticks "Two-factor sign-in enabled"
 - Code: deploy the previous Git commit from the host dashboard; database migrations are additive.
 
 ## Security notes
+
+The full security and vulnerability review (26 November 2026) is in `docs/SECURITY-REVIEW.md`; email and Google Calendar setup in `docs/INTEGRATIONS.md`.
+
 
 - Card and bank details never reach our servers (Stripe Checkout and GoCardless hosted pages).
 - Secrets live only in environment variables; `.env` is git-ignored.

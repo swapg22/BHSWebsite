@@ -3,7 +3,7 @@ import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import fs from 'fs'
 import path from 'path'
-import { buildConfig } from 'payload'
+import { buildConfig, type CollectionConfig, type GlobalConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 import { s3Storage } from '@payloadcms/storage-s3'
@@ -40,6 +40,22 @@ function allowedOrigins(): string[] {
   return [...new Set(list)]
 }
 
+// Only the administrator publishes, so only they see the Publish button on anything with drafts
+const PUBLISH_BUTTON = '@/components/admin/ApproverPublishButton#ApproverPublishButton'
+const hasDrafts = (c: CollectionConfig | GlobalConfig) => typeof c.versions === 'object' && Boolean(c.versions?.drafts)
+
+function collectionsWithApproverPublish(configs: CollectionConfig[]): CollectionConfig[] {
+  return configs.map((c) =>
+    hasDrafts(c) ? { ...c, admin: { ...c.admin, components: { ...c.admin?.components, edit: { ...c.admin?.components?.edit, PublishButton: PUBLISH_BUTTON } } } } : c,
+  )
+}
+
+function globalsWithApproverPublish(configs: GlobalConfig[]): GlobalConfig[] {
+  return configs.map((g) =>
+    hasDrafts(g) ? { ...g, admin: { ...g.admin, components: { ...g.admin?.components, elements: { ...g.admin?.components?.elements, PublishButton: PUBLISH_BUTTON } } } } : g,
+  )
+}
+
 /** Encrypted connections (section 16). Set DATABASE_CA to Supabase's CA certificate to also verify the server. */
 function dbSsl() {
   const url = process.env.DATABASE_URL ?? ''
@@ -67,7 +83,7 @@ export default buildConfig({
     },
     dateFormat: 'd MMM yyyy, HH:mm',
   },
-  collections: [
+  collections: collectionsWithApproverPublish([
     Pages,
     Events,
     News,
@@ -88,8 +104,8 @@ export default buildConfig({
     ChangeRequests,
     EmailOutbox,
     AuditLog,
-  ],
-  globals: [SiteSettings, HomePage, Appeal, Governance, ApprovalSettings],
+  ]),
+  globals: globalsWithApproverPublish([SiteSettings, HomePage, Appeal, Governance, ApprovalSettings]),
   editor: lexicalEditor(),
   email: emailAdapter(),
   secret: process.env.PAYLOAD_SECRET || '',

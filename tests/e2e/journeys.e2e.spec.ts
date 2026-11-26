@@ -9,6 +9,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 async function axe(page: Page) {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).exclude('iframe').analyze()
   const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`)).toEqual([])
@@ -23,9 +24,11 @@ test.describe('home page journey (FR-01 to FR-05)', () => {
     const ticker = page.getByRole('region', { name: "What's on" })
     await expect(ticker).toBeVisible()
     await ticker.getByRole('button', { name: /pause/i }).click()
-    await expect(page.getByRole('link', { name: /Community services/ })).toHaveAttribute('href', '/charity')
+    await expect(page.getByRole('link', { name: /^Community services/ })).toHaveAttribute('href', '/community')
+    await expect(page.getByRole('link', { name: /^Charity work/ }).first()).toHaveAttribute('href', '/charity')
     await expect(page.getByRole('button', { name: /Garbhagriha/ })).toBeAttached()
     await expect(page.getByRole('link', { name: /Join as a member/ })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Register to volunteer' }).first()).toHaveAttribute('href', '/volunteer')
     await expect(ticker.getByRole('button', { name: /play/i })).toHaveAttribute('aria-pressed', 'true')
     for (const heading of ['Fifty years of worship', 'A Mandir for the next fifty years', 'Every gift lays a stone', 'In the words of our community|accountable to you']) {
       await expect(page.getByRole('heading', { name: new RegExp(heading) })).toBeAttached()
@@ -147,9 +150,10 @@ test.describe('membership and account (FR-27 to FR-30)', () => {
 })
 
 test.describe('events and bookings (FR-11 to FR-17, FR-35)', () => {
-  test('reserve free places at Diwali and get calendar links', async ({ page }) => {
-    await page.goto('/events')
-    await page.getByRole('link', { name: 'Diwali and Lakshmi Pooja' }).click()
+  test('reserve free places at a festival and get calendar links', async ({ page }) => {
+    // Diwali takes reservations; after it has passed, the seed makes the next festival reservable
+    const events = await (await page.request.get('/api/events?where[bookable][equals]=true&limit=1&depth=0')).json()
+    await page.goto(`/events/${events.docs[0].slug}`)
     await expect(page.getByRole('link', { name: /Google Calendar/ })).toHaveAttribute('href', /calendar\.google\.com/)
     await page.getByRole('main').getByLabel(/Full name/).fill('Event Tester')
     await page.getByRole('main').getByRole('textbox', { name: /^Email/ }).fill(unique())
@@ -160,12 +164,16 @@ test.describe('events and bookings (FR-11 to FR-17, FR-35)', () => {
 
   test('hall hire shows booked times and sends a request for approval', async ({ page }) => {
     await page.goto('/book/main-hall-hire', { waitUntil: 'networkidle' })
-    // On slow machines the form may hydrate after the first keystrokes; retry until the date registers
-    await expect(async () => {
-      await page.getByRole('main').getByLabel(/^Date/).fill('2026-11-08')
-      await expect(page.getByText('Crossed-out times are already booked.')).toBeVisible({ timeout: 5_000 })
-    }).toPass({ timeout: 45_000 })
-    await expect(page.getByRole('radio', { name: /17:00 \(booked\)/ })).toBeDisabled()
+    // Find a partly booked day on the availability calendar (a festival takes the hall) and choose it
+    const grid = page.getByRole('grid', { name: /Availability in/ })
+    await expect(grid).toBeVisible()
+    for (let i = 0; i < 6 && !(await grid.getByRole('button', { name: /partly booked$/ }).count()); i++) {
+      await page.getByRole('button', { name: 'Next month' }).click()
+      await expect(grid.getByRole('button', { name: /: (free|partly booked|fully booked)$/ }).first()).toBeVisible()
+    }
+    await grid.getByRole('button', { name: /partly booked$/ }).first().click()
+    await expect(page.getByText('Crossed-out times are already booked.')).toBeVisible()
+    await expect(page.getByRole('radio', { name: /\(booked\)/ }).first()).toBeDisabled()
     // Book on a random future date so the test can be re-run against the same database
     const d = new Date(Date.now() + (40 + Math.floor(Math.random() * 300)) * 864e5).toISOString().slice(0, 10)
     await page.getByRole('main').getByLabel(/^Date/).fill(d)
@@ -227,11 +235,40 @@ test.describe('new Mandir page', () => {
 })
 
 test.describe('community pages', () => {
-  test('the charity work page shows the seva picture cards', async ({ page }) => {
+  test('charity work is only charity; community services and health are separate pages', async ({ page }) => {
     await page.goto('/charity')
-    await expect(page.getByRole('heading', { name: 'Seva in our community' })).toBeVisible()
-    for (const title of ['Food bank and soup kitchen', 'Lunch club', 'NHS and neighbours', 'Health and wellbeing']) {
-      await expect(page.getByRole('heading', { name: title })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'How we help' })).toBeVisible()
+    for (const title of ['Food bank', 'Soup kitchen', 'NHS and hospitals', 'Emergency appeals']) {
+      await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
     }
+    await expect(page.getByRole('heading', { name: 'Lunch club', exact: true })).toHaveCount(0)
+
+    await page.goto('/community')
+    await expect(page.getByRole('heading', { level: 1, name: 'Community services' })).toBeVisible()
+    for (const title of ['Lunch club', 'Serving young and old', 'Health and wellbeing', 'Help and advice']) {
+      await expect(page.getByRole('heading', { name: title, exact: true }).first()).toBeVisible()
+    }
+    await expect(page.getByRole('heading', { name: 'Food bank', exact: true })).toHaveCount(0)
+
+    await page.goto('/health-wellbeing')
+    await expect(page.getByRole('heading', { level: 1, name: 'Health and wellbeing' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Memory café and dementia support/ })).toBeVisible()
+    await expect(page.getByRole('link', { name: '111.nhs.uk' })).toHaveAttribute('href', 'https://111.nhs.uk')
+    await axe(page)
+  })
+
+  test('classes and sport lists each class once, grouped, without the lunch club', async ({ page }) => {
+    await page.goto('/activities')
+    await expect(page.getByRole('heading', { level: 1, name: 'Classes and sport' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Sport and games' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Yoga', exact: true })).toHaveCount(1)
+    await expect(page.getByRole('heading', { name: /Lunch club/ })).toHaveCount(0)
+    await axe(page)
+  })
+
+  test('the new Mandir page no longer has "The life of our Mandir"', async ({ page }) => {
+    await page.goto('/new-mandir')
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'The life of our Mandir' })).toHaveCount(0)
   })
 })
