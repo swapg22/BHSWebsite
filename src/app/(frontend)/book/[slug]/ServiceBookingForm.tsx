@@ -40,7 +40,6 @@ export function ServiceBookingForm({ token, service, isMember, minDate, maxDate,
   const dateRef = useRef<HTMLInputElement>(null)
   useEffect(() => {
     const typed = dateRef.current?.value
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (typed && !date) setDate(typed)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

@@ -23,7 +23,8 @@ const outboxAdapter: EmailAdapter = ({ payload }) => ({
 })
 
 export function emailAdapter() {
-  if (process.env.SMTP_HOST) {
+  // Only the live site sends real email; local preview and tests always use the outbox, even with SMTP in .env
+  if (process.env.SMTP_HOST && process.env.NODE_ENV === 'production') {
     return nodemailerAdapter({
       defaultFromAddress: process.env.EMAIL_FROM || 'no-reply@bharathindusamaj.co.uk',
       defaultFromName: 'Bharat Hindu Samaj',
