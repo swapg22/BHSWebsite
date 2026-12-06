@@ -312,8 +312,9 @@ async function main() {
         requiresApproval: false,
         capacity: 40,
         availableDays: a.days as never,
-        earliestTime: a.start,
-        latestTime: a.end,
+        // no set times shows "During Mandir opening times"
+        earliestTime: (a as { openingTimes?: boolean }).openingTimes ? null : a.start,
+        latestTime: (a as { openingTimes?: boolean }).openingTimes ? null : a.end,
         defaultDurationMinutes: (Number(a.end.slice(0, 2)) * 60 + Number(a.end.slice(3))) - (Number(a.start.slice(0, 2)) * 60 + Number(a.start.slice(3))),
         location: a.name.startsWith('Badminton') ? 'sports-hall' : 'mandir',
         writesToCalendar: false,

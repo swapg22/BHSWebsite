@@ -587,7 +587,7 @@ export interface Service {
   capacity?: number | null;
   availableDays?: ('monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday')[] | null;
   /**
-   * HH:MM
+   * HH:MM. For a class, leave both times empty to show "During Mandir opening times".
    */
   earliestTime?: string | null;
   /**

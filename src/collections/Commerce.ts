@@ -92,7 +92,7 @@ export const Services: CollectionConfig = withAudit({
       type: 'row',
       fields: [
         { name: 'availableDays', type: 'select', hasMany: true, options: DAYS },
-        { name: 'earliestTime', type: 'text', defaultValue: '09:00', admin: { description: 'HH:MM' } },
+        { name: 'earliestTime', type: 'text', defaultValue: '09:00', admin: { description: 'HH:MM. For a class, leave both times empty to show "During Mandir opening times".' } },
         { name: 'latestTime', type: 'text', defaultValue: '21:00', admin: { description: 'HH:MM' } },
       ],
     },

@@ -261,12 +261,10 @@ There is no need to book for your first visit: just come along. If you need help
       },
       {
         blockType: 'imageText',
-        heading: 'Serving young and old',
-        image: 'shakha.jpg',
+        heading: 'Serving our seniors',
+        image: 'table-tennis.jpg',
         imageSide: 'left',
-        body: `**For children and young people:** Shakha family games on Sundays, children’s theatre and festival plays, bhajans, dance and language classes, and chances for teenagers to volunteer at festivals.
-
-**For seniors:** the lunch club, table tennis, outings through the year, and a friendly phone call for anyone who lives alone or cannot get to the Mandir.`,
+        body: `Alongside the lunch club, older members enjoy table tennis, outings through the year and a friendly phone call for anyone who lives alone or cannot get to the Mandir.`,
       },
       {
         blockType: 'imageText',
@@ -294,7 +292,6 @@ Parents and young people can [send us a message](/contact) to find out more or t
 
 Everything you tell us is kept confidential.`,
       },
-      { blockType: 'callToAction', heading: 'Find a class or activity', text: 'Badminton, yoga, dance, languages and more, through the week.', label: 'Classes and sport', href: '/activities' },
     ],
   },
   {
@@ -308,17 +305,12 @@ Everything you tell us is kept confidential.`,
         blockType: 'imageText',
         heading: 'Move: gentle exercise for every age',
         image: 'table-tennis.jpg',
-        body: `- **Yoga** on Sunday mornings, suitable for beginners
-- **Tai Chi** on Wednesday evenings, for balance and calm
-- **Table tennis for seniors** on Mondays and Tuesdays
-- **Badminton** in the sports hall at weekends
-
-Chairs are available for anyone who prefers seated exercise. See times on the [classes and sport page](/activities).`,
+        body: `Yoga, Tai Chi, table tennis, badminton and more run through the week, and chairs are available for anyone who prefers seated exercise. See days and times on the [classes and sport page](/activities).`,
       },
       {
         blockType: 'text',
         heading: 'Mind: calm and connection',
-        body: `**Meditation** follows yoga on Sunday mornings: half an hour of stillness, guided by a volunteer teacher.
+        body: `**Meditation** follows yoga on Sunday mornings, from 10.30 to 11.30am: an hour of stillness, guided by a volunteer teacher.
 
 Loneliness affects health as much as illness does. The lunch club, bhajans and our festivals are open to everyone: come for the food, stay for the friendship.`,
       },
@@ -564,7 +556,7 @@ export const ACTIVITIES = [
   { name: 'Yoga', days: ['sunday'], start: '09:15', end: '10:15', member: 0, guest: 0, membersOnly: true, rrule: 'FREQ=WEEKLY;BYDAY=SU' },
   { name: 'Meditation', days: ['sunday'], start: '10:30', end: '11:30', member: 0, guest: 0, membersOnly: true, rrule: 'FREQ=WEEKLY;BYDAY=SU' },
   { name: 'Shakha family games', days: ['sunday'], start: '17:15', end: '18:15', member: 0, guest: 0, membersOnly: true, rrule: 'FREQ=WEEKLY;BYDAY=SU', image: 'shakha.jpg' },
-  { name: 'Badminton and table tennis', days: ['friday', 'saturday', 'sunday'], start: '09:00', end: '20:00', member: 0, guest: 0, membersOnly: true, rrule: 'FREQ=WEEKLY;BYDAY=FR,SA,SU', image: 'badminton.jpg', note: 'Typically during Mandir opening hours' },
+  { name: 'Badminton and table tennis', days: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'], start: '09:00', end: '20:00', openingTimes: true, member: 0, guest: 0, membersOnly: true, rrule: 'FREQ=DAILY', image: 'badminton.jpg', note: 'Every day during Mandir opening times.' },
 ]
 
 /** Ceremony price list (from the BHS price list image). Pence. */

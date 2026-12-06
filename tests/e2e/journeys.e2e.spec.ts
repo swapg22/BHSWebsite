@@ -245,14 +245,18 @@ test.describe('community pages', () => {
 
     await page.goto('/community')
     await expect(page.getByRole('heading', { level: 1, name: 'Community services' })).toBeVisible()
-    for (const title of ['Lunch club', 'Serving young and old', 'Health and wellbeing', 'Help and advice']) {
+    for (const title of ['Lunch club', 'Serving our seniors', 'Youth engagement', 'Health and wellbeing', 'Help and advice']) {
       await expect(page.getByRole('heading', { name: title, exact: true }).first()).toBeVisible()
     }
+    // each topic appears once: no card repeating a section below it, no second link to classes
+    await expect(page.getByRole('heading', { name: 'Lunch club', exact: true })).toHaveCount(1)
+    await expect(page.getByRole('link', { name: 'Classes and sport', exact: true })).toHaveCount(0)
     await expect(page.getByRole('heading', { name: 'Food bank', exact: true })).toHaveCount(0)
 
     await page.goto('/health-wellbeing')
     await expect(page.getByRole('heading', { level: 1, name: 'Health and wellbeing' })).toBeVisible()
     await expect(page.getByRole('heading', { name: /Memory café and dementia support/ })).toBeVisible()
+    await expect(page.getByText(/from 10\.30 to 11\.30am: an hour of stillness/)).toBeVisible()
     await expect(page.getByRole('link', { name: '111.nhs.uk' })).toHaveAttribute('href', 'https://111.nhs.uk')
     await axe(page)
   })
@@ -263,6 +267,9 @@ test.describe('community pages', () => {
     await expect(page.getByRole('heading', { name: 'Sport and games' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Yoga', exact: true })).toHaveCount(1)
     await expect(page.getByRole('heading', { name: /Lunch club/ })).toHaveCount(0)
+    const badminton = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Badminton and table tennis' }) })
+    await expect(badminton).toContainText('During Mandir opening times')
+    await expect(badminton).toContainText('Sun')
     await axe(page)
   })
 

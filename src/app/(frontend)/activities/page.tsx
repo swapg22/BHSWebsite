@@ -85,7 +85,7 @@ export default async function ActivitiesPage() {
                     </div>
                     <h3 className="mt-3 font-serif text-2xl leading-tight">{s.name}</h3>
                     <p className="mt-1 font-semibold text-kumkum-800">
-                      {t12(s.earliestTime ?? '')}–{t12(s.latestTime ?? '')}
+                      {s.earliestTime && s.latestTime ? `${t12(s.earliestTime)}–${t12(s.latestTime)}` : 'During Mandir opening times'}
                     </p>
                     {s.summary && <p className="mt-2 flex-1 text-sm text-charcoal-600">{s.summary}</p>}
                     <p className="mt-3 text-sm text-charcoal-600">{s.memberPrice ? `${formatGBP(s.memberPrice)} ${s.priceUnit ?? ''}`.trim() : 'Free for members'}</p>
