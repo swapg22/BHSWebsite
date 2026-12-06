@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('bhs-cookie-choice', 'rejected'))
 })
 
-const PAGES = ['/', '/new-mandir', '/visit', '/events', '/calendar', '/services', '/activities', '/community', '/health-wellbeing', '/charity', '/volunteer', '/membership', '/donate', '/donate/sponsor', '/about', '/committee', '/contact', '/book/main-hall-hire', '/news', '/gallery']
+const PAGES = ['/', '/new-mandir', '/visit', '/events', '/calendar', '/services', '/activities', '/community', '/youth', '/health-wellbeing', '/charity', '/volunteer', '/membership', '/donate', '/donate/sponsor', '/about', '/committee', '/contact', '/book/main-hall-hire', '/news', '/gallery']
 
 test('the menu opens full screen, folds open each section, traps focus and closes @mobile', async ({ page }) => {
   await page.goto('/')

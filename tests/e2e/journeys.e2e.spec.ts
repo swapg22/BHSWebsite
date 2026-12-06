@@ -235,60 +235,69 @@ test.describe('new Mandir page', () => {
 })
 
 test.describe('community pages', () => {
-  test('charity work is only charity; community services and health are separate pages', async ({ page }) => {
-    await page.goto('/charity')
-    await expect(page.getByRole('heading', { name: 'How we help' })).toBeVisible()
-    for (const title of ['Food bank', 'Soup kitchen', 'NHS and hospitals', 'Emergency appeals']) {
-      await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
+  test('each community topic has one page, with no overlap', async ({ page }) => {
+    // headings that belong to exactly one of the six pages
+    const ONLY: Record<string, string[]> = {
+      '/community': ['Lunch club', 'Serving our seniors', 'Help and advice', 'A hall for the community'],
+      '/charity': ['Feeding people who need it most', 'Supporting the NHS and our neighbours', 'Emergency and seasonal appeals'],
+      '/youth': ['Shakha', 'Bhajans, theatre and festivals', 'Volunteering for young people', 'Keeping young people safe'],
+      '/health-wellbeing': ['Memory café and dementia support', 'Carers and families', 'If you need help now'],
+      '/activities': ['Sport and games', 'Fitness and mindfulness', 'Youth table tennis club and coaching'],
     }
-    await expect(page.getByRole('heading', { name: 'Lunch club', exact: true })).toHaveCount(0)
-
-    await page.goto('/community')
-    await expect(page.getByRole('heading', { level: 1, name: 'Community services' })).toBeVisible()
-    for (const title of ['Lunch club', 'Serving our seniors', 'Youth engagement', 'Health and wellbeing', 'Help and advice']) {
-      await expect(page.getByRole('heading', { name: title, exact: true }).first()).toBeVisible()
+    const all = Object.values(ONLY).flat()
+    for (const [path, mine] of Object.entries(ONLY)) {
+      await page.goto(path)
+      for (const h of all) await expect(page.getByRole('heading', { name: h, exact: true }), `${h} on ${path}`).toHaveCount(mine.includes(h) ? 1 : 0)
     }
-    // each topic appears once: no card repeating a section below it, no second link to classes
-    await expect(page.getByRole('heading', { name: 'Lunch club', exact: true })).toHaveCount(1)
-    await expect(page.getByRole('link', { name: 'Classes and sport', exact: true })).toHaveCount(0)
-    await expect(page.getByRole('heading', { name: 'Food bank', exact: true })).toHaveCount(0)
-
+    // classes are listed only on Classes and sport, not repeated on Health and wellbeing
     await page.goto('/health-wellbeing')
-    await expect(page.getByRole('heading', { level: 1, name: 'Health and wellbeing' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: /Memory café and dementia support/ })).toBeVisible()
-    await expect(page.getByText(/from 10\.30 to 11\.30am: an hour of stillness/)).toBeVisible()
+    await expect(page.getByText(/10\.30 to 11\.30am|Sunday mornings/)).toHaveCount(0)
     await expect(page.getByRole('link', { name: '111.nhs.uk' })).toHaveAttribute('href', 'https://111.nhs.uk')
     await axe(page)
   })
 
-  test('classes and sport lists each class once, grouped, without the lunch club', async ({ page }) => {
+  test('classes and sport lists each class once, grouped, without the lunch club or Shakha', async ({ page }) => {
     await page.goto('/activities')
     await expect(page.getByRole('heading', { level: 1, name: 'Classes and sport' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Sport and games' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Yoga', exact: true })).toHaveCount(1)
-    await expect(page.getByRole('heading', { name: /Lunch club/ })).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: /Lunch club|Shakha/ })).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'Also at BHS' })).toHaveCount(0)
     const badminton = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Badminton and table tennis' }) })
     await expect(badminton).toContainText('During Mandir opening times')
     await expect(badminton).toContainText('Sun')
     await axe(page)
   })
 
-  test('community has youth engagement, and Facebook posts load only on request', async ({ page }) => {
-    await page.goto('/community')
-    await expect(page.getByRole('heading', { name: 'Youth engagement' })).toBeVisible()
+  test('youth engagement has its own page, and Facebook posts load only on request', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Community' }).click()
+    await page.getByRole('link', { name: /Youth engagement/ }).first().click()
+    await expect(page).toHaveURL(/\/youth$/)
+    await expect(page.getByRole('heading', { level: 1, name: 'Youth engagement' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'youth table tennis club and coaching' })).toHaveAttribute('href', '/activities#youth-table-tennis')
     await expect(page.locator('iframe[src*="facebook.com"]')).toHaveCount(0)
     await page.getByRole('button', { name: 'Show Facebook posts' }).click()
     await expect(page.locator('iframe[src*="facebook.com/plugins/page.php"]')).toHaveAttribute('src', /bharathindusamaj/)
+    await axe(page)
   })
 
-  test('classes and sport has a youth table tennis club section', async ({ page }) => {
-    await page.goto('/')
-    await page.getByRole('button', { name: 'Community' }).click()
-    await expect(page.getByRole('link', { name: /Youth engagement/ }).first()).toHaveAttribute('href', '/community#youth-engagement')
-    await page.getByRole('link', { name: /Youth table tennis/ }).first().click()
-    await expect(page).toHaveURL(/\/activities#youth-table-tennis/)
+  test('classes and sport starts with the youth table tennis club', async ({ page }) => {
+    await page.goto('/activities')
+    await page.getByRole('link', { name: 'Youth table tennis' }).click()
     await expect(page.getByRole('heading', { name: 'Youth table tennis club and coaching' })).toBeInViewport()
+  })
+
+  test('the home page has the six picture cards in order', async ({ page }) => {
+    await page.goto('/')
+    const titles = await page.locator('#community a.torana').evaluateAll((els) => els.map((a) => a.getAttribute('href')))
+    expect(titles).toEqual(['/daily-rituals', '/festivals', '/charity', '/community', '/activities', '/youth'])
+  })
+
+  test('the calendar explains Subscribe and Add to Google Calendar', async ({ page }) => {
+    await page.goto('/calendar')
+    await expect(page.getByText('Subscribe', { exact: true }).last()).toBeVisible()
+    await expect(page.getByText(/Tap Subscribe and confirm when your device asks/)).toBeVisible()
+    await expect(page.getByText(/sign in if asked, then click Add/)).toBeVisible()
   })
 
   test('news and press releases sits under About and links to press coverage', async ({ page }) => {

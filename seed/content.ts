@@ -5,7 +5,6 @@
  * committee before launch.
  */
 
-import { COMMUNITY_SERVICE_CARDS, SEVA_CARDS } from './homeCards'
 
 export interface SeedPage {
   slug: string
@@ -172,7 +171,6 @@ The deities' clothes are changed regularly. Volunteers wash and iron the clothes
     intro: 'Seva, selfless service, is at the heart of our faith. Our charity work reaches people in need beyond our own members: the hungry, the unwell and those hit by disaster.',
     hero: 'food-bank.jpg',
     sections: [
-      { blockType: 'cards', ...SEVA_CARDS },
       {
         blockType: 'imageText',
         heading: 'Feeding people who need it most',
@@ -247,72 +245,91 @@ The Mandir is a short drive from Peterborough city centre, off Lincoln Road. Fre
     slug: 'community',
     title: 'Community services',
     eyebrow: 'Community',
-    intro: 'Lunch club, support for young and old, health and wellbeing, and classes for every generation, almost all run by volunteers and free for members.',
+    intro: 'Practical help, good food and friendship for older members and local families, almost all run by volunteers and free for members.',
     hero: 'lunch-club.jpg',
     sections: [
-      { blockType: 'cards', ...COMMUNITY_SERVICE_CARDS },
       {
         blockType: 'imageText',
         heading: 'Lunch club',
         image: 'lunch-club.jpg',
-        body: `Every **Monday and Tuesday from 10.30am**, older members come together for a hot vegetarian lunch, chai and conversation, with table tennis and gentle activities alongside.
+        body: `Every **Monday and Tuesday from 10.30am**, older members come together for a hot vegetarian lunch, chai and conversation.
 
 There is no need to book for your first visit: just come along. If you need help with transport, let us know and we will try to find a volunteer driver.`,
       },
       {
         blockType: 'imageText',
         heading: 'Serving our seniors',
-        image: 'table-tennis.jpg',
+        image: 'picnic.jpg',
         imageSide: 'left',
-        body: `Alongside the lunch club, older members enjoy table tennis, outings through the year and a friendly phone call for anyone who lives alone or cannot get to the Mandir.`,
-      },
-      {
-        blockType: 'imageText',
-        heading: 'Youth engagement',
-        image: 'bhajan-youth.jpg',
-        body: `Our young people are the future of the Samaj, and many of them already help to run it. We want every child and teenager to grow up feeling at home at the Mandir, proud of their heritage and confident to lead.
-
-- **Shakha:** games, yoga, stories and values for children and families every Sunday
-- **Youth bhajans and festivals:** singing, music and performing on stage at Diwali, Navratri and Janmashtami
-- **Sport:** our [youth table tennis club and coaching](/activities#youth-table-tennis), badminton and summer cricket
-- **Volunteering:** teenagers help at festivals, the lunch club and our charity work, gaining experience for school, college and job applications
-- **Learning:** Hindi and Gujarati classes, and children’s theatre that brings our stories to life
-
-Parents and young people can [send us a message](/contact) to find out more or to suggest new activities. All youth activities follow our [safeguarding policy](/safeguarding).`,
-      },
-      {
-        blockType: 'facebookFeed',
-        heading: 'Latest from our Facebook page',
-        intro: 'Photos and news from our youth activities, festivals and community events, as they happen.',
+        body: `We organise outings through the year, and volunteers make a friendly phone call to anyone who lives alone or cannot get to the Mandir. If you know an older person who would welcome a call, let us know.`,
       },
       {
         blockType: 'text',
         heading: 'Help and advice',
-        body: `Not sure where to turn? Speak to any committee member or send us a message. We can listen, help you fill in a form, and point you to the right local service, from benefits and housing to health and caring.
+        body: `Not sure where to turn? Speak to any committee member or send us a message. We can listen, help you fill in a form, and point you to the right local service, from benefits and housing to caring for a relative.
 
 Everything you tell us is kept confidential.`,
+      },
+      {
+        blockType: 'text',
+        heading: 'A hall for the community',
+        body: `Our halls and kitchen are available for weddings, birthdays, meetings and celebrations, with member prices for BHS members. [See free dates and request a booking](/services#hall).`,
+      },
+    ],
+  },
+  {
+    slug: 'youth',
+    title: 'Youth engagement',
+    eyebrow: 'Community',
+    intro: 'Our young people are the future of the Samaj, and many of them already help to run it. We want every child and teenager to feel at home at the Mandir, proud of their heritage and confident to lead.',
+    hero: 'bhajan-youth.jpg',
+    sections: [
+      {
+        blockType: 'imageText',
+        heading: 'Shakha',
+        image: 'shakha.jpg',
+        body: `Every **Sunday from 5.15 to 6.15pm**, children and their families meet for games, yoga, stories and values. Shakha is free for BHS members. [Sign up for Shakha](/book/shakha-family-games).`,
+      },
+      {
+        blockType: 'imageText',
+        heading: 'Bhajans, theatre and festivals',
+        image: 'kids-theatre.jpg',
+        imageSide: 'left',
+        body: `Young people sing in our youth bhajan group and perform on stage at Diwali, Navratri and Janmashtami. Our children’s theatre brings the stories of Rama, Krishna and Hanuman to life, with rehearsals in the weeks before each festival.`,
+      },
+      {
+        blockType: 'text',
+        heading: 'Volunteering for young people',
+        body: `Teenagers help at festivals, events and our charity collections, gaining experience for school, college and job applications. [Register to volunteer](/volunteer) and tell us your interests; a parent or carer signs for anyone under 18.`,
+      },
+      {
+        blockType: 'text',
+        heading: 'Sport and classes',
+        body: `Our [youth table tennis club and coaching](/activities#youth-table-tennis), children’s dance and Hindi classes are listed with days and times on [Classes and sport](/activities).`,
+      },
+      {
+        blockType: 'text',
+        heading: 'Keeping young people safe',
+        body: `All youth activities follow our [safeguarding policy](/safeguarding). Parents and young people can [send us a message](/contact) to find out more or to suggest new activities.`,
+      },
+      {
+        blockType: 'facebookFeed',
+        heading: 'Latest from our Facebook page',
+        intro: 'Photos and news from our youth activities, festivals and events, as they happen.',
       },
     ],
   },
   {
     slug: 'health-wellbeing',
     title: 'Health and wellbeing',
-    eyebrow: 'Community services',
-    intro: 'Looking after body, mind and spirit, together. Sessions are open to everyone, and most are free for members.',
+    eyebrow: 'Community',
+    intro: 'Support for body, mind and the people who care for others. Most sessions are free and open to everyone. For yoga, Tai Chi, meditation and sport, see Classes and sport.',
     hero: 'dementia-support.jpg',
     sections: [
       {
-        blockType: 'imageText',
-        heading: 'Move: gentle exercise for every age',
-        image: 'table-tennis.jpg',
-        body: `Yoga, Tai Chi, table tennis, badminton and more run through the week, and chairs are available for anyone who prefers seated exercise. See days and times on the [classes and sport page](/activities).`,
-      },
-      {
         blockType: 'text',
         heading: 'Mind: calm and connection',
-        body: `**Meditation** follows yoga on Sunday mornings, from 10.30 to 11.30am: an hour of stillness, guided by a volunteer teacher.
-
-Loneliness affects health as much as illness does. The lunch club, bhajans and our festivals are open to everyone: come for the food, stay for the friendship.`,
+        body: `Loneliness affects health as much as illness does. If you or someone you know is feeling isolated, talk to us: a friendly face, a phone call or a reason to come along can make a real difference.`,
       },
       {
         blockType: 'imageText',
@@ -336,7 +353,7 @@ Ask at the Mandir office or send us a message to be told about the next session.
         items: [
           { question: 'Health awareness talks', answer: 'From time to time we invite doctors, nurses and NHS teams to talk about health topics that matter to our community, such as diabetes, heart health and healthy vegetarian eating. Talks are announced on the events page.' },
           { question: 'First-aid training', answer: 'Volunteers can train as first aiders, so that there is always someone ready to help at festivals and busy events.' },
-          { question: 'Healthy food', answer: 'Our kitchen serves fresh vegetarian food at the lunch club and festivals, and we aim to offer lighter options for people watching their sugar, salt or fat.' },
+          { question: 'Healthy food', answer: 'Our kitchen serves fresh vegetarian food, and we aim to offer lighter options for people watching their sugar, salt or fat.' },
         ],
       },
       {
@@ -348,7 +365,6 @@ Ask at the Mandir office or send us a message to be told about the next session.
 
 You can also speak in confidence to any committee member, who will help you find the right support.`,
       },
-      { blockType: 'callToAction', heading: 'See class times', text: 'Yoga, Tai Chi, meditation and sport through the week.', label: 'Classes and sport', href: '/activities' },
     ],
   },
   {

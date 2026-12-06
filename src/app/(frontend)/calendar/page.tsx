@@ -68,6 +68,17 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
             Add to Google Calendar<span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
+        <dl className="mt-5 max-w-3xl space-y-3 text-charcoal-700">
+          <div>
+            <dt className="font-semibold text-charcoal-900">Subscribe</dt>
+            <dd>Adds the Mandir calendar to the calendar app on your iPhone, iPad, Mac or Outlook. Tap Subscribe and confirm when your device asks. New festivals and events then appear in your calendar automatically.</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-charcoal-900">Add to Google Calendar</dt>
+            <dd>Best for Android phones and Gmail users. It opens Google Calendar: sign in if asked, then click Add. Events update automatically, though Google can take up to a day to show changes.</dd>
+          </div>
+        </dl>
+        <p className="mt-3 max-w-3xl text-sm text-charcoal-700">It is free, we never see your calendar, and you can remove it at any time in your calendar’s settings.</p>
       </PageHeader>
       <div className="container-page py-12">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">

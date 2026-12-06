@@ -4,12 +4,12 @@
  * community services are what the Mandir runs for families who come here.
  */
 export const COMMUNITY_CARDS = [
-  { title: 'Worship', text: 'Daily aarti, bhajans, satsang and festivals', file: 'bhajan-sabha.jpg', href: '/daily-rituals' },
+  { title: 'Worship', text: 'Daily aarti, bhajans, satsang and poojas', file: 'bhajan-sabha.jpg', href: '/daily-rituals' },
+  { title: 'Festivals', text: 'Diwali, Navratri, Janmashtami and celebrations all year', file: 'aarti-thali.jpg', href: '/festivals' },
   { title: 'Charity work', text: 'Food bank, soup kitchen, NHS meals and emergency appeals', file: 'soup-kitchen.jpg', href: '/charity' },
-  { title: 'Community services', text: 'Health and wellbeing, carers’ support and advice for families', file: 'dementia-support.jpg', href: '/community' },
-  { title: 'Youth engagement', text: 'Shakha, youth bhajans, sport and volunteering for children and teenagers', file: 'shakha.jpg', href: '/community#youth-engagement' },
-  { title: 'Lunch club', text: 'A hot vegetarian lunch and good company, Monday and Tuesday', file: 'lunch-club.jpg', href: '/community#lunch-club' },
+  { title: 'Community services', text: 'Lunch club, help for seniors and advice for families', file: 'lunch-club.jpg', href: '/community' },
   { title: 'Sports and classes', text: 'Badminton, table tennis, yoga, dance and languages', file: 'badminton.jpg', href: '/activities' },
+  { title: 'Youth engagement', text: 'Shakha, youth bhajans, theatre and volunteering', file: 'shakha.jpg', href: '/youth' },
 ]
 
 /** Charity work only: help for people in need across Peterborough and beyond. Shown on /charity. */
@@ -23,17 +23,5 @@ export const SEVA_CARDS = {
     { title: 'Neighbours in need', text: 'Groceries and essentials delivered to families who are shielding, unwell or going through a hard time.', file: 'nhs-deliveries.jpg', href: '#supporting-the-nhs-and-our-neighbours' },
     { title: 'Emergency appeals', text: 'When disaster strikes, in the UK or abroad, we collect donations and pass them on to registered relief charities.', file: 'community-support.jpg', href: '#emergency-and-seasonal-appeals' },
     { title: 'Seasonal giving', text: 'Winter warmth packs and festival collections of food, clothes and gifts for local charities.', file: 'aarti-thali.jpg', href: '#emergency-and-seasonal-appeals' },
-  ],
-}
-
-/** Community services: what the Mandir runs for local families. Shown on /community. */
-export const COMMUNITY_SERVICE_CARDS = {
-  heading: 'Our community services',
-  intro: 'Alongside worship, the Mandir is a community centre for every generation. Most services are run by volunteers and free for members.',
-  items: [
-    { title: 'Health and wellbeing', text: 'Yoga, a memory café, carers’ support, health talks and first-aid training.', file: 'dementia-support.jpg', href: '/health-wellbeing' },
-    { title: 'Classes and sport', text: 'Badminton, table tennis, yoga, dance and language classes through the week.', file: 'badminton.jpg', href: '/activities' },
-    { title: 'Help and advice', text: 'A listening ear and help finding the right local service, from benefits to housing.', file: 'community-support.jpg', href: '#help-and-advice' },
-    { title: 'A hall for the community', text: 'Weddings, birthdays, meetings and celebrations: see free dates and request a booking.', file: 'kids-theatre.jpg', href: '/services#hall' },
   ],
 }
