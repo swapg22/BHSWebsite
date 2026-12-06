@@ -44,7 +44,9 @@ export const NAV: NavGroup[] = [
     href: '/community',
     items: [
       { label: 'Community services', href: '/community', description: 'Lunch club, youth and seniors, support for families' },
+      { label: 'Youth engagement', href: '/community#youth-engagement', description: 'Shakha, youth bhajans, sport and volunteering' },
       { label: 'Classes & sport', href: '/activities', description: 'Badminton, yoga, dance, languages and more' },
+      { label: 'Youth table tennis', href: '/activities#youth-table-tennis', description: 'Club and coaching for children and teenagers' },
       { label: 'Health & wellbeing', href: '/health-wellbeing', description: 'Yoga, memory café, carers and health talks' },
       { label: 'Charity work', href: '/charity', description: 'Food bank, soup kitchen, NHS and emergency appeals' },
       { label: 'Volunteer', href: '/volunteer', description: 'Register to give your time and skills' },

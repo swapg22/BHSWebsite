@@ -283,8 +283,11 @@ test.describe('community pages', () => {
   })
 
   test('classes and sport has a youth table tennis club section', async ({ page }) => {
-    await page.goto('/activities')
-    await page.getByRole('link', { name: 'Youth table tennis' }).click()
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Community' }).click()
+    await expect(page.getByRole('link', { name: /Youth engagement/ }).first()).toHaveAttribute('href', '/community#youth-engagement')
+    await page.getByRole('link', { name: /Youth table tennis/ }).first().click()
+    await expect(page).toHaveURL(/\/activities#youth-table-tennis/)
     await expect(page.getByRole('heading', { name: 'Youth table tennis club and coaching' })).toBeInViewport()
   })
 
