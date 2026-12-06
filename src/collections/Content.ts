@@ -105,7 +105,7 @@ export const Events: CollectionConfig = withAudit({
 /** News and appeal updates (FR-44). */
 export const News: CollectionConfig = withAudit({
   slug: 'news',
-  labels: { singular: 'News post', plural: 'News' },
+  labels: { singular: 'News or press item', plural: 'News and press' },
   admin: { useAsTitle: 'title', defaultColumns: ['title', 'category', 'publishedAt', '_status', 'readyForReview'], group: 'Content' },
   access: editorial,
   versions,
@@ -121,12 +121,17 @@ export const News: CollectionConfig = withAudit({
         { label: 'News', value: 'news' },
         { label: 'New Mandir appeal update', value: 'appeal' },
         { label: 'Community', value: 'community' },
+        { label: 'Press release', value: 'press-release' },
+        { label: 'In the press (link to a news article)', value: 'press' },
       ],
     },
     { name: 'publishedAt', type: 'date', defaultValue: () => new Date().toISOString(), admin: { position: 'sidebar' } },
+    { name: 'source', type: 'text', label: 'Publisher', admin: { condition: (d) => d?.category === 'press', description: 'For example BBC News or Peterborough Telegraph.' } },
+    { name: 'externalUrl', type: 'text', label: 'Link to the article', admin: { condition: (d) => d?.category === 'press' }, validate: (v: string | null | undefined, { siblingData }: { siblingData: { category?: string } }) => siblingData?.category !== 'press' || /^https:\/\//.test(v ?? '') || 'Paste the full article link, starting https://' },
     { name: 'cover', type: 'upload', relationTo: 'media' },
     { name: 'excerpt', type: 'textarea', maxLength: 280 },
-    { name: 'body', type: 'richText', required: true },
+    // Press links only point to the article, so they need no body
+    { name: 'body', type: 'richText', validate: (v: unknown, { siblingData }: { siblingData: { category?: string } }) => siblingData?.category === 'press' || !!v || 'Write the article' },
     slugField(),
     readyForReviewField,
   ],
@@ -256,6 +261,14 @@ export const Pages: CollectionConfig = withAudit({
                 { name: 'href', type: 'text', label: 'Link (optional)' },
               ],
             },
+          ],
+        },
+        {
+          slug: 'facebookFeed',
+          labels: { singular: 'Latest Facebook posts', plural: 'Latest Facebook posts' },
+          fields: [
+            { name: 'heading', type: 'text' },
+            { name: 'intro', type: 'textarea' },
           ],
         },
         {

@@ -23,7 +23,7 @@ const csp = [
   "img-src 'self' data: blob: https://*.stripe.com https://www.gravatar.com",
   "font-src 'self' data:",
   "connect-src 'self' https://api.stripe.com",
-  'frame-src https://js.stripe.com https://checkout.stripe.com https://www.google.com https://www.youtube-nocookie.com',
+  'frame-src https://js.stripe.com https://checkout.stripe.com https://www.google.com https://www.youtube-nocookie.com https://www.facebook.com',
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "object-src 'none'",

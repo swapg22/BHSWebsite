@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import type { Media } from '@/payload-types'
 import { getPayloadClient, mediaAlt, mediaUrl } from '@/lib/data'
 import { RichText, ArrowLink } from '@/components/shared'
@@ -19,11 +19,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function NewsPost({ params }: { params: Promise<{ slug: string }> }) {
   const post = await getPost((await params).slug)
   if (!post) notFound()
+  if (post.category === 'press' && post.externalUrl) redirect(post.externalUrl)
   const cover = mediaUrl(post.cover as Media, 'hero')
   return (
     <article className="container-page py-14">
       <div className="mx-auto max-w-3xl">
-        <ArrowLink href="/news">All news</ArrowLink>
+        <ArrowLink href="/news">All news and press releases</ArrowLink>
         <h1 className="mt-4 text-4xl sm:text-6xl">{post.title}</h1>
         {post.publishedAt && (
           <p className="mt-3 text-charcoal-500">

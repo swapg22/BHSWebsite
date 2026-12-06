@@ -295,6 +295,13 @@ export interface Page {
             blockType: 'cards';
           }
         | {
+            heading?: string | null;
+            intro?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'facebookFeed';
+          }
+        | {
             heading: string;
             text?: string | null;
             label: string;
@@ -463,11 +470,16 @@ export interface Event {
 export interface News {
   id: number;
   title: string;
-  category?: ('news' | 'appeal' | 'community') | null;
+  category?: ('news' | 'appeal' | 'community' | 'press-release' | 'press') | null;
   publishedAt?: string | null;
+  /**
+   * For example BBC News or Peterborough Telegraph.
+   */
+  source?: string | null;
+  externalUrl?: string | null;
   cover?: (number | null) | Media;
   excerpt?: string | null;
-  body: {
+  body?: {
     root: {
       type: string;
       children: {
@@ -481,7 +493,7 @@ export interface News {
       version: number;
     };
     [k: string]: unknown;
-  };
+  } | null;
   /**
    * Web address. Leave blank to generate from the title.
    */
@@ -1410,6 +1422,14 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        facebookFeed?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+              id?: T;
+              blockName?: T;
+            };
         callToAction?:
           | T
           | {
@@ -1468,6 +1488,8 @@ export interface NewsSelect<T extends boolean = true> {
   title?: T;
   category?: T;
   publishedAt?: T;
+  source?: T;
+  externalUrl?: T;
   cover?: T;
   excerpt?: T;
   body?: T;

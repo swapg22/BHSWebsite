@@ -11,7 +11,7 @@ import { fileURLToPath } from 'url'
 import { getPayload, type Payload } from 'payload'
 import config from '../src/payload.config'
 import { lexical } from './lexical'
-import { ACTIVITIES, CEREMONIES, FESTIVALS_2026, PAGES } from './content'
+import { ACTIVITIES, CEREMONIES, FESTIVALS_2026, PAGES, PRESS_COVERAGE } from './content'
 import { ukDateTime } from '../src/lib/booking'
 import { NEW_MANDIR_SPACES, TICKER_NOTICES } from './newMandirSpaces'
 import { COMMUNITY_CARDS } from './homeCards'
@@ -166,7 +166,7 @@ async function main() {
         'No architect’s drawings exist yet. These early concept visuals show the spirit of what we hope to build: a traditional shikhara over the sanctum, a hall for festivals, a kitchen for seva and classrooms for the next generation.',
       spaces: NEW_MANDIR_SPACES,
       gofundme: {
-        show: true,
+        show: false,
         heading: 'Help Our Cause',
         body: 'Please help save our Temple with your generous donations for us to be able to raise funds to fight Peterborough Council’s decision to sell our Temple And community centre.\n\nTo support this, we have now set up a public donation page to raise funds to continue the legal fight:',
         url: 'https://gofund.me/d1329e2a4',
@@ -444,6 +444,15 @@ async function main() {
     overrideAccess: true,
     context: ctxObj(),
   })
+
+  for (const p of PRESS_COVERAGE) {
+    await payload.create({
+      collection: 'news',
+      data: { _status: 'published', title: p.title, category: 'press', source: p.source, externalUrl: p.url, publishedAt: new Date(p.date).toISOString() },
+      overrideAccess: true,
+      context: ctxObj(),
+    })
+  }
 
   payload.logger.info('Volunteer shifts and a test member…')
   const diwali = await payload.find({ collection: 'events', where: { title: { like: 'Diwali' } }, limit: 1, overrideAccess: true })

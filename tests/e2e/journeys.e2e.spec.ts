@@ -266,6 +266,41 @@ test.describe('community pages', () => {
     await axe(page)
   })
 
+  test('community has youth engagement, and Facebook posts load only on request', async ({ page }) => {
+    await page.goto('/community')
+    await expect(page.getByRole('heading', { name: 'Youth engagement' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'youth table tennis club and coaching' })).toHaveAttribute('href', '/activities#youth-table-tennis')
+    await expect(page.locator('iframe[src*="facebook.com"]')).toHaveCount(0)
+    await page.getByRole('button', { name: 'Show Facebook posts' }).click()
+    await expect(page.locator('iframe[src*="facebook.com/plugins/page.php"]')).toHaveAttribute('src', /bharathindusamaj/)
+  })
+
+  test('classes and sport has a youth table tennis club section', async ({ page }) => {
+    await page.goto('/activities')
+    await page.getByRole('link', { name: 'Youth table tennis' }).click()
+    await expect(page.getByRole('heading', { name: 'Youth table tennis club and coaching' })).toBeInViewport()
+  })
+
+  test('news and press releases sits under About and links to press coverage', async ({ page }) => {
+    await page.goto('/about')
+    await page.getByRole('button', { name: 'About' }).click()
+    await expect(page.getByRole('link', { name: /News & press releases/ })).toHaveAttribute('href', '/news')
+    await page.goto('/news')
+    await expect(page.getByRole('heading', { level: 1, name: 'News and press releases' })).toBeVisible()
+    const bbc = page.getByRole('link', { name: /Hindu temple wins first round fight over sale to mosque/ })
+    await expect(bbc).toHaveAttribute('href', 'https://www.bbc.co.uk/news/articles/cdxzj9y0yg4o')
+    await expect(bbc).toHaveAttribute('target', '_blank')
+    await axe(page)
+  })
+
+  test('committee page has no repeated group photo, and the home page has no GoFundMe link', async ({ page }) => {
+    await page.goto('/committee')
+    await expect(page.getByText(/with great responsibility/)).toBeVisible()
+    await expect(page.getByText('Our team, 2025.')).toHaveCount(0)
+    await page.goto('/')
+    await expect(page.getByRole('link', { name: /GoFundMe/ })).toHaveCount(0)
+  })
+
   test('the new Mandir page no longer has "The life of our Mandir"', async ({ page }) => {
     await page.goto('/new-mandir')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()

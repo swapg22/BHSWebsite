@@ -5,6 +5,7 @@ import * as migration_20261014_223638_home_ticker from './20261014_223638_home_t
 import * as migration_20261021_161927_header_banners from './20261021_161927_header_banners';
 import * as migration_20261021_205838_page_cards from './20261021_205838_page_cards';
 import * as migration_20261102_172703_editor_maintains_site from './20261102_172703_editor_maintains_site';
+import * as migration_20261206_114006_press_and_facebook from './20261206_114006_press_and_facebook';
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20261102_172703_editor_maintains_site.up,
     down: migration_20261102_172703_editor_maintains_site.down,
-    name: '20261102_172703_editor_maintains_site'
+    name: '20261102_172703_editor_maintains_site',
+  },
+  {
+    up: migration_20261206_114006_press_and_facebook.up,
+    down: migration_20261206_114006_press_and_facebook.down,
+    name: '20261206_114006_press_and_facebook'
   },
 ];

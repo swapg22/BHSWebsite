@@ -28,7 +28,8 @@
     "vercel-build": "cross-env NODE_OPTIONS=--no-deprecation payload migrate && npm run build",
     "content:hero": "cross-env NODE_OPTIONS=--no-deprecation tsx seed/updates/2026-10-hero-deities.ts",
     "content:layout": "cross-env NODE_OPTIONS=--no-deprecation tsx seed/updates/2026-10-home-layout.ts",
-    "content:community": "cross-env NODE_OPTIONS=--no-deprecation tsx seed/updates/2026-11-community.ts"
+    "content:community": "cross-env NODE_OPTIONS=--no-deprecation tsx seed/updates/2026-11-community.ts",
+    "content:youth-press": "cross-env NODE_OPTIONS=--no-deprecation tsx seed/updates/2026-12-youth-press.ts"
   },
   "dependencies": {
     "@googleapis/calendar": "^20.1.0",

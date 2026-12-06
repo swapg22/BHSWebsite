@@ -2,7 +2,8 @@ import { slugify } from '@/fields/slug'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Media, Page } from '@/payload-types'
-import { mediaAlt, mediaUrl } from '@/lib/data'
+import { getSettings, mediaAlt, mediaUrl } from '@/lib/data'
+import { FacebookFeed } from '@/components/FacebookFeed'
 import { RichText } from '@/components/shared'
 import { ButtonLink } from '@/components/ui'
 
@@ -108,6 +109,14 @@ export function PageSections({ sections }: { sections: Section[] }) {
                 </ul>
               </section>
             )
+          case 'facebookFeed':
+            return (
+              <section key={s.id ?? i} id={s.heading ? slugify(s.heading) : undefined} className="reveal scroll-mt-28">
+                {s.heading && <h2 className="mb-3 text-3xl sm:text-4xl">{s.heading}</h2>}
+                {s.intro && <p className="mb-8 max-w-3xl text-lg text-charcoal-700">{s.intro}</p>}
+                <FacebookSection />
+              </section>
+            )
           case 'callToAction':
             return (
               <section key={s.id ?? i} className="reveal flex flex-col items-start justify-between gap-6 bg-festival rounded-[var(--radius-panel)] p-8 text-ivory-50 sm:flex-row sm:items-center sm:p-10">
@@ -126,4 +135,9 @@ export function PageSections({ sections }: { sections: Section[] }) {
       })}
     </div>
   )
+}
+
+async function FacebookSection() {
+  const { facebookUrl } = await getSettings()
+  return facebookUrl ? <FacebookFeed pageUrl={facebookUrl} /> : null
 }

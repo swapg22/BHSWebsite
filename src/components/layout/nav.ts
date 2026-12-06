@@ -48,7 +48,6 @@ export const NAV: NavGroup[] = [
       { label: 'Health & wellbeing', href: '/health-wellbeing', description: 'Yoga, memory café, carers and health talks' },
       { label: 'Charity work', href: '/charity', description: 'Food bank, soup kitchen, NHS and emergency appeals' },
       { label: 'Volunteer', href: '/volunteer', description: 'Register to give your time and skills' },
-      { label: 'News', href: '/news', description: 'Updates and appeal news' },
     ],
   },
   {
@@ -58,6 +57,7 @@ export const NAV: NavGroup[] = [
       { label: 'Our story', href: '/about', description: 'From 1972 to today' },
       { label: 'Committee & trustees', href: '/committee', description: 'The people who run the Samaj' },
       { label: 'Governance & accounts', href: '/governance', description: 'Charity details, policies and accounts' },
+      { label: 'News & press releases', href: '/news', description: 'Our news, statements and media coverage' },
       { label: 'Contact us', href: '/contact', description: 'Address, phone and message form' },
     ],
   },

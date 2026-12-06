@@ -20,6 +20,7 @@ export interface SeedPage {
     | { blockType: 'mantra'; heading: string; original?: string; transliteration?: string; meaning?: string }
     | { blockType: 'callToAction'; heading: string; text?: string; label: string; href: string }
     | { blockType: 'cards'; heading?: string; intro?: string; items: { title: string; text?: string; file: string; href?: string }[] }
+    | { blockType: 'facebookFeed'; heading?: string; intro?: string }
   )[]
 }
 
@@ -107,7 +108,7 @@ The deities' clothes are changed regularly. Volunteers wash and iron the clothes
           {
             question: 'What is aarti?',
             answer:
-              'Aarti (also written arti, arati or arathi) is part of puja, in which light from wicks soaked in ghee, or from camphor, is offered to the deities while a special prayer is sung. The lamp is moved in a clockwise circle, representing the whole universe. Afterwards devotees pass their hands over the flame and touch their eyes, receiving its warmth and blessing. Prasad — fruit, sweets and other offerings made to God — is then shared.',
+              'Aarti (also written arti, arati or arathi) is part of pooja, in which light from wicks soaked in ghee, or from camphor, is offered to the deities while a special prayer is sung. The lamp is moved in a clockwise circle, representing the whole universe. Afterwards devotees pass their hands over the flame and touch their eyes, receiving its warmth and blessing. Prasad — fruit, sweets and other offerings made to God — is then shared.',
           },
           {
             question: 'Why do we offer flowers?',
@@ -266,6 +267,25 @@ There is no need to book for your first visit: just come along. If you need help
         body: `**For children and young people:** Shakha family games on Sundays, children’s theatre and festival plays, bhajans, dance and language classes, and chances for teenagers to volunteer at festivals.
 
 **For seniors:** the lunch club, table tennis, outings through the year, and a friendly phone call for anyone who lives alone or cannot get to the Mandir.`,
+      },
+      {
+        blockType: 'imageText',
+        heading: 'Youth engagement',
+        image: 'bhajan-youth.jpg',
+        body: `Our young people are the future of the Samaj, and many of them already help to run it. We want every child and teenager to grow up feeling at home at the Mandir, proud of their heritage and confident to lead.
+
+- **Shakha:** games, yoga, stories and values for children and families every Sunday
+- **Youth bhajans and festivals:** singing, music and performing on stage at Diwali, Navratri and Janmashtami
+- **Sport:** our [youth table tennis club and coaching](/activities#youth-table-tennis), badminton and summer cricket
+- **Volunteering:** teenagers help at festivals, the lunch club and our charity work, gaining experience for school, college and job applications
+- **Learning:** Hindi and Gujarati classes, and children’s theatre that brings our stories to life
+
+Parents and young people can [send us a message](/contact) to find out more or to suggest new activities. All youth activities follow our [safeguarding policy](/safeguarding).`,
+      },
+      {
+        blockType: 'facebookFeed',
+        heading: 'Latest from our Facebook page',
+        intro: 'Photos and news from our youth activities, festivals and community events, as they happen.',
       },
       {
         blockType: 'text',
@@ -497,7 +517,7 @@ export const FESTIVALS_2026: { date: string; title: string; allDay?: boolean; st
   { date: '2026-10-18', title: 'Lalitha Sahasranamam', start: '10:00', end: '12:00' },
   { date: '2026-10-19', title: 'Navratri ends', start: '19:30', end: '22:30' },
   { date: '2026-10-24', title: 'Soundarya Lahari', start: '10:00', end: '12:00' },
-  { date: '2026-10-25', title: 'Sharad Poornima & Dussehra Havan', start: '10:00', end: '13:00' },
+  { date: '2026-10-25', title: 'Sharad Purnima & Dussehra Havan', start: '10:00', end: '13:00' },
   { date: '2026-10-29', title: 'Karva Chauth', start: '18:00', end: '21:00' },
   { date: '2026-11-06', title: 'Dhanteras Pooja', start: '18:00', end: '20:00' },
   { date: '2026-11-07', title: 'Kali Chaudas / Narak Chaturdashi & Hanuman Chalisa', start: '18:00', end: '20:30' },
@@ -507,7 +527,7 @@ export const FESTIVALS_2026: { date: string; title: string; allDay?: boolean; st
   { date: '2026-11-15', title: 'Soorasamhaaram (Skanda Shashti)', start: '17:00', end: '20:00' },
   { date: '2026-11-21', title: 'Tulsi Vivah', start: '17:00', end: '19:30' },
   { date: '2026-11-22', title: 'Thirukalyanam', start: '10:00', end: '13:00' },
-  { date: '2026-11-24', title: 'Karthigai Deepam & Karthika Poornima', start: '18:00', end: '20:30' },
+  { date: '2026-11-24', title: 'Karthigai Deepam & Karthika Purnima', start: '18:00', end: '20:30' },
   { date: '2026-12-06', title: 'Christmas Party', start: '13:00', end: '17:00', category: 'community' },
   { date: '2026-12-12', title: 'Ayyappa Pooja', start: '17:00', end: '20:00' },
   { date: '2026-12-20', title: 'Gita Jayanti / Mokshada Ekadashi', start: '10:00', end: '12:00' },
@@ -517,14 +537,14 @@ export const FESTIVAL_TABLE_2026: [string, string][] = [
   ['January', 'Sat 10 Lohri · Mon 26 Indian Republic Day'],
   ['February', 'Sun 1 Tai Pongal · Sun 15 Maha Shivratri'],
   ['March', 'Mon 2 Holika Dahan · Tue 3 Masi Maham · Thu 19 Gudi Padwa / Chaitra Navratri / Ugadi · Thu 26 Shree Ram Navami'],
-  ['April', 'Wed 1 Panguni Uthiram · Sat 4 Shree Hanuman Jayanti · Tue 14 Tamil New Year · Wed 29 Narsimha Jayanti'],
+  ['April', 'Wed 1 Panguni Uthiram · Sat 4 Shree Hanuman Jayanti · Tue 14 Tamil New Year · Wed 29 Narasimha Jayanti'],
   ['May', 'Sun 17 AGM · Fri 29 Vaigasi Visakam · Sun 31 Hanuman Pooja'],
-  ['June', 'Sun 14 Satyanarayan Katha & Navgrah Havan · Sun 21 Telugu Sundarakanda Parayan'],
+  ['June', 'Sun 14 Satyanarayan Katha & Navagraha Havan · Sun 21 Telugu Sundarakanda Parayan'],
   ['July', 'Sat 18 Jagannath Yatra · Sat 25 Ashadhi Ekadashi · Wed 29 Guru Purnima'],
   ['August', 'Thu 6 Aadi Krithigai · Thu 13 Gujarati Shravan Maas starts · Sat 15 31st Mandir Patotsav / Independence Day · Fri 28 Raksha Bandhan'],
-  ['September', 'Thu 3 Shitla Satam, Katha · Fri 4 Janmashtami · Mon 7 Maharudra Abhishek Pooja · Thu 10 Gujarati Shravan month ends · Mon 14 Ganesh Chaturthi starts · Sat 19 Ganesh Visarjan · Sun 27 Shraad starts'],
-  ['October', 'Sat 10 Shraad ends · Sun 11 Navratri starts · Sun 18 Lalitha Sahasranamam · Mon 19 Navratri ends · Sat 24 Soundarya Lahari · Sun 25 Sharad Poornima / Dussehra Havan · Thu 29 Karva Chauth'],
-  ['November', 'Fri 6 Dhanteras Pooja · Sat 7 Kali Chaudas / Narak Chaturdashi / Hanuman Chalisa programme · Sun 8 Diwali and Lakshmi Pooja · Tue 10 Annakoot, Gujarati New Year · Sat 14 Jalaram Jayanti · Sun 15 Soorasamhaaram (Skanda Shashti) · Sat 21 Tulsi Vivah · Sun 22 Thirukalyanam · Tue 24 Karthigai Deepam & Karthika Poornima'],
+  ['September', 'Thu 3 Shitla Satam, Katha · Fri 4 Janmashtami · Mon 7 Maharudra Abhishek Pooja · Thu 10 Gujarati Shravan month ends · Mon 14 Ganesh Chaturthi starts · Sat 19 Ganesh Visarjan · Sun 27 Shraddh starts'],
+  ['October', 'Sat 10 Shraddh ends · Sun 11 Navratri starts · Sun 18 Lalitha Sahasranamam · Mon 19 Navratri ends · Sat 24 Soundarya Lahari · Sun 25 Sharad Purnima / Dussehra Havan · Thu 29 Karva Chauth'],
+  ['November', 'Fri 6 Dhanteras Pooja · Sat 7 Kali Chaudas / Narak Chaturdashi / Hanuman Chalisa programme · Sun 8 Diwali and Lakshmi Pooja · Tue 10 Annakoot, Gujarati New Year · Sat 14 Jalaram Jayanti · Sun 15 Soorasamhaaram (Skanda Shashti) · Sat 21 Tulsi Vivah · Sun 22 Thirukalyanam · Tue 24 Karthigai Deepam & Karthika Purnima'],
   ['December', 'Sun 6 Christmas Party · Sat 12 Ayyappa Pooja · Sun 20 Gita Jayanti / Mokshada Ekadashi'],
 ]
 
@@ -564,4 +584,21 @@ export const CEREMONIES: { name: string; member: number; nonMember: number; mate
   { name: 'Scattering of ashes', member: 5000, nonMember: 7500, materials: 2500, duration: 90 },
   { name: 'Tarpan Pooja / Vishnu Pooja', member: 5100, nonMember: 7500, materials: 2500, duration: 90 },
   { name: 'Special occasion pooja at home (birthday, anniversary, vrat)', member: 5100, nonMember: 7500, materials: 2500, duration: 90 },
+]
+
+/** Media coverage for "In the press" on /news: headline, publisher and link exactly as published. */
+export const PRESS_COVERAGE = [
+  { date: '2026-10-22', source: 'Peterborough Telegraph', title: 'Bharat Hindu Samaj Navratri Festival celebrated in Peterborough', url: 'https://www.peterboroughtoday.co.uk/your-world/bharat-hindu-samaj-navratri-festival-celebrated-in-peterborough-9300396' },
+  { date: '2026-07-06', source: 'AOL', title: 'The fight to stop Peterborough’s only Hindu temple from being turned into a mosque', url: 'https://www.aol.com/articles/fight-stop-peterborough-last-hindu-135041000.html' },
+  { date: '2026-03-05', source: 'BBC News', title: 'Hindu temple raises £50,000 to fight site’s sale', url: 'https://www.bbc.co.uk/news/articles/clyzzyzqy58o' },
+  { date: '2026-03-04', source: 'Peterborough Telegraph', title: 'Campaigners battling to save Hindu centre of worship in Peterborough amass ‘war chest’ to fund legal fight', url: 'https://www.peterboroughtoday.co.uk/news/people/campaigners-battling-to-save-hindu-centre-of-worship-in-peterborough-amass-war-chest-to-fund-legal-fight-5620558' },
+  { date: '2026-03-03', source: 'Peterborough Telegraph', title: 'Peterborough City Council responds to High Court request for details over plans to sell Hindu centre of worship', url: 'https://www.peterboroughtoday.co.uk/news/people/peterborough-city-council-responds-to-high-court-request-for-details-over-plans-to-sell-hindu-centre-of-worship-5619001' },
+  { date: '2026-03-02', source: 'BBC News', title: 'Hindu temple wins first round fight over sale to mosque', url: 'https://www.bbc.co.uk/news/articles/cdxzj9y0yg4o' },
+  { date: '2026-02-12', source: 'BBC News', title: 'Hindu temple left ‘heartbroken’ over site’s sale', url: 'https://www.bbc.co.uk/news/articles/c3wlq2x2zjzo' },
+  { date: '2026-02-11', source: 'BBC News', title: 'Council agrees to sell Hindu temple site again', url: 'https://www.bbc.co.uk/news/articles/cn0zdejj7j7o' },
+  { date: '2026-02-10', source: 'Cambridge News', title: 'Latest plans to sell Hindu centre of worship approved', url: 'https://www.cambridge-news.co.uk/news/local-news/latest-plans-sell-hindu-centre-33406855' },
+  { date: '2026-01-12', source: 'BBC News', title: 'Temple sale decision ‘made without all information’', url: 'https://www.bbc.co.uk/news/articles/c74wqxw4d08o' },
+  { date: '2026-01-06', source: 'Peterborough Telegraph', title: 'Campaigners demand to know how sale of Hindu centre of worship is in interest of Peterborough people', url: 'https://www.peterboroughtoday.co.uk/news/people/campaigners-demand-to-know-how-sale-of-hindu-centre-of-worship-is-in-interest-of-peterborough-people-5465131' },
+  { date: '2025-12-18', source: 'BBC News', title: 'Council chooses bidder for site housing temple', url: 'https://www.bbc.co.uk/news/articles/cwywv9580d0o' },
+  { date: '2025-12-17', source: 'Cambridge News', title: 'Hindus left ‘in tears’ as temple of 40 years to be sold by council', url: 'https://www.cambridge-news.co.uk/news/local-news/hindus-left-in-tears-temple-33083543' },
 ]

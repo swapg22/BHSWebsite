@@ -95,7 +95,7 @@ export default async function ServicesPage() {
           </div>
           {poojas[0]?.notes && <p className="mt-4 max-w-3xl text-sm text-charcoal-600">{poojas[0].notes}</p>}
           <p className="mt-2 max-w-3xl text-sm text-charcoal-600">
-            We also accept donations for <strong>Pithru Puja</strong> (special prayers for your ancestors) — please contact the office.
+            We also accept donations for <strong>Pitru Pooja</strong> (special prayers for your ancestors) — please contact the office.
           </p>
         </section>
 

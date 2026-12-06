@@ -57,6 +57,11 @@ export default async function ActivitiesPage() {
                 </a>
               </li>
             ))}
+            <li className="shrink-0">
+              <a href="#youth-table-tennis" className="inline-flex min-h-11 items-center rounded-full border border-kumkum-200 bg-white px-4 text-sm font-semibold text-kumkum-800 hover:border-kumkum-700">
+                Youth table tennis
+              </a>
+            </li>
           </ul>
         </nav>
 
@@ -93,6 +98,27 @@ export default async function ActivitiesPage() {
             </ul>
           </section>
         ))}
+
+        <section id="youth-table-tennis" aria-labelledby="youth-table-tennis-title" className="mt-12 scroll-mt-28 rounded-3xl border border-kumkum-200 bg-white p-6 sm:p-8">
+          <h2 id="youth-table-tennis-title" className="text-3xl sm:text-4xl">
+            Youth table tennis club and coaching
+          </h2>
+          <p className="mt-3 max-w-3xl text-lg text-charcoal-700">
+            Our youth table tennis club gives children and teenagers a friendly place to learn, play and compete. Whether they have never held a bat or already play for school, our volunteer coaches help every young player build skill, fitness and confidence.
+          </p>
+          <ul className="mt-5 grid gap-3 text-charcoal-700 sm:grid-cols-2">
+            <li className="flex gap-2"><span aria-hidden="true" className="text-kumkum-700">●</span>Coaching for beginners and improvers: grip, footwork, serves and spin</li>
+            <li className="flex gap-2"><span aria-hidden="true" className="text-kumkum-700">●</span>Club practice and friendly matches with players of a similar level</li>
+            <li className="flex gap-2"><span aria-hidden="true" className="text-kumkum-700">●</span>Help for keen players to enter local leagues and tournaments</li>
+            <li className="flex gap-2"><span aria-hidden="true" className="text-kumkum-700">●</span>Bats and balls provided; just bring trainers and a water bottle</li>
+          </ul>
+          <p className="mt-5 max-w-3xl text-charcoal-700">
+            Sessions follow our <Link href="/safeguarding" className="font-semibold text-kumkum-800 underline">safeguarding policy</Link>, and a parent or carer completes a short form before a child joins. Ask us about days, times and age groups.
+          </p>
+          <Link href="/contact" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-kumkum-700 px-5 font-semibold text-white hover:bg-kumkum-800">
+            Ask about joining
+          </Link>
+        </section>
 
         <div className="mt-16 grid items-center gap-8 rounded-3xl bg-ivory-200/70 p-6 sm:p-8 lg:grid-cols-2">
           <div>
